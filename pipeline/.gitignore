@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+
+# Per-machine refresh state (run-over-run delta in bin/refresh.sh).
+# Local to each developer's machine; not meaningful to share.
+data/refresh_state.json

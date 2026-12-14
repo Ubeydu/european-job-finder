@@ -1,0 +1,80 @@
+{
+  "total_records_iterated": 22503,
+  "records_with_no_description_text": 39,
+  "seed": 42,
+  "samples_per_term": 15,
+  "by_term": {
+    "Postbote": {
+      "title_only": 36,
+      "title_and_desc": 2128,
+      "org_only": 0,
+      "org_and_desc": 0,
+      "desc_only": 511,
+      "total_matches": 2675,
+      "pct_desc_only": 19.102803738317757
+    },
+    "Werkstudent": {
+      "title_only": 207,
+      "title_and_desc": 338,
+      "org_only": 0,
+      "org_and_desc": 0,
+      "desc_only": 80,
+      "total_matches": 625,
+      "pct_desc_only": 12.8
+    },
+    "Postgres": {
+      "title_only": 0,
+      "title_and_desc": 2,
+      "org_only": 0,
+      "org_and_desc": 0,
+      "desc_only": 122,
+      "total_matches": 124,
+      "pct_desc_only": 98.38709677419355
+    },
+    "Kubernetes": {
+      "title_only": 0,
+      "title_and_desc": 6,
+      "org_only": 0,
+      "org_and_desc": 0,
+      "desc_only": 335,
+      "total_matches": 341,
+      "pct_desc_only": 98.24046920821115
+    },
+    "React": {
+      "title_only": 1,
+      "title_and_desc": 20,
+      "org_only": 0,
+      "org_and_desc": 0,
+      "desc_only": 290,
+      "total_matches": 311,
+      "pct_desc_only": 93.2475884244373
+    },
+    "SAP": {
+      "title_only": 14,
+      "title_and_desc": 131,
+      "org_only": 0,
+      "org_and_desc": 0,
+      "desc_only": 2607,
+      "total_matches": 2752,
+      "pct_desc_only": 94.7311046511628
+    },
+    "Manager": {
+      "title_only": 357,
+      "title_and_desc": 1707,
+      "org_only": 0,
+      "org_and_desc": 0,
+      "desc_only": 2825,
+      "total_matches": 4889,
+      "pct_desc_only": 57.78277766414399
+    },
+    "Frontend": {
+      "title_only": 3,
+      "title_and_desc": 32,
+      "org_only": 0,
+      "org_and_desc": 0,
+      "desc_only": 445,
+      "total_matches": 480,
+      "pct_desc_only": 92.70833333333334
+    }
+  }
+}

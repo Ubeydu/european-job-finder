@@ -1,0 +1,271 @@
+{
+  "n_records": 23563,
+  "bucket_counts": {
+    "A": 22694,
+    "B": 867,
+    "NA": 2
+  },
+  "bucket_pcts": {
+    "A": 96.31,
+    "B": 3.68,
+    "NA": 0.01
+  },
+  "leaked_entries_total": 1441,
+  "leaked_by_area_type": {
+    "administrative_area_level_1": 818,
+    "locality": 538,
+    "country": 62,
+    "administrative_area_level_2": 19,
+    "sublocality_level_1": 3,
+    "neighborhood": 1
+  },
+  "top_leaked_countries": [
+    [
+      "USA",
+      1259
+    ],
+    [
+      "Canada",
+      32
+    ],
+    [
+      "Brazil",
+      26
+    ],
+    [
+      "Peru",
+      15
+    ],
+    [
+      "Turkey",
+      12
+    ],
+    [
+      "Philippines",
+      11
+    ],
+    [
+      "Australia",
+      10
+    ],
+    [
+      "Malaysia",
+      8
+    ],
+    [
+      "Mexico",
+      7
+    ],
+    [
+      "India",
+      7
+    ],
+    [
+      "Puerto Rico",
+      7
+    ],
+    [
+      "Ukraine",
+      6
+    ],
+    [
+      "Argentina",
+      4
+    ],
+    [
+      "Japan",
+      4
+    ],
+    [
+      "USVI",
+      3
+    ],
+    [
+      "Chile",
+      3
+    ],
+    [
+      "Dominican Republic",
+      2
+    ],
+    [
+      "China",
+      2
+    ],
+    [
+      "Saudi Arabia",
+      2
+    ],
+    [
+      "South Africa",
+      2
+    ]
+  ],
+  "all_leaked_countries": {
+    "USA": 1259,
+    "Canada": 32,
+    "Brazil": 26,
+    "Peru": 15,
+    "Turkey": 12,
+    "Philippines": 11,
+    "Australia": 10,
+    "Malaysia": 8,
+    "Mexico": 7,
+    "India": 7,
+    "Puerto Rico": 7,
+    "Ukraine": 6,
+    "Argentina": 4,
+    "Japan": 4,
+    "USVI": 3,
+    "Chile": 3,
+    "Dominican Republic": 2,
+    "China": 2,
+    "Saudi Arabia": 2,
+    "South Africa": 2,
+    "South Korea": 2,
+    "Taiwan": 2,
+    "Serbia": 2,
+    "Nicaragua": 2,
+    "Israel": 1,
+    "Hong Kong": 1,
+    "Jeddah Saudi Arabia": 1,
+    "brazil": 1,
+    "dammam saudi arabia": 1,
+    "Egypt": 1,
+    "Vietnam": 1,
+    "New Zealand": 1,
+    "St Martin": 1,
+    "canada": 1,
+    "Kazakhstan": 1
+  },
+  "n_contaminated_records": 867,
+  "n_bucket_C_records": 0,
+  "rescued_normalizations": [
+    {
+      "raw": "UK",
+      "canonical": "United Kingdom",
+      "count": 981
+    },
+    {
+      "raw": "germany",
+      "canonical": "Germany",
+      "count": 236
+    },
+    {
+      "raw": "uk",
+      "canonical": "United Kingdom",
+      "count": 161
+    },
+    {
+      "raw": "france",
+      "canonical": "France",
+      "count": 116
+    },
+    {
+      "raw": "spain",
+      "canonical": "Spain",
+      "count": 40
+    },
+    {
+      "raw": "3000 Hungary",
+      "canonical": "Hungary",
+      "count": 38
+    },
+    {
+      "raw": "hungary",
+      "canonical": "Hungary",
+      "count": 30
+    },
+    {
+      "raw": "switzerland",
+      "canonical": "Switzerland",
+      "count": 22
+    },
+    {
+      "raw": "3397 Hungary",
+      "canonical": "Hungary",
+      "count": 15
+    },
+    {
+      "raw": "netherlands",
+      "canonical": "Netherlands",
+      "count": 11
+    },
+    {
+      "raw": "2220 Hungary",
+      "canonical": "Hungary",
+      "count": 5
+    },
+    {
+      "raw": "2800 Hungary",
+      "canonical": "Hungary",
+      "count": 5
+    },
+    {
+      "raw": "2360 hungary",
+      "canonical": "Hungary",
+      "count": 5
+    },
+    {
+      "raw": "ireland",
+      "canonical": "Ireland",
+      "count": 5
+    },
+    {
+      "raw": "italy",
+      "canonical": "Italy",
+      "count": 5
+    },
+    {
+      "raw": "portugal",
+      "canonical": "Portugal",
+      "count": 4
+    },
+    {
+      "raw": "sweden",
+      "canonical": "Sweden",
+      "count": 3
+    },
+    {
+      "raw": "cyprus",
+      "canonical": "Cyprus",
+      "count": 2
+    },
+    {
+      "raw": "2942 Hungary",
+      "canonical": "Hungary",
+      "count": 2
+    },
+    {
+      "raw": "luxembourg",
+      "canonical": "Luxembourg",
+      "count": 2
+    },
+    {
+      "raw": "2330 Hungary",
+      "canonical": "Hungary",
+      "count": 2
+    },
+    {
+      "raw": "2225 Hungary",
+      "canonical": "Hungary",
+      "count": 1
+    },
+    {
+      "raw": "9200 Hungary",
+      "canonical": "Hungary",
+      "count": 1
+    },
+    {
+      "raw": "8220 Hungary",
+      "canonical": "Hungary",
+      "count": 1
+    },
+    {
+      "raw": "8840 Hungary",
+      "canonical": "Hungary",
+      "count": 1
+    }
+  ],
+  "n_rescued_entries": 1694
+}

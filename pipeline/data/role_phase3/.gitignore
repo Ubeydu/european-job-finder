@@ -1,0 +1,10 @@
+*.jsonl
+*.npy
+*.json
+
+# Hand-curated ground-truth labels for Phase 3c LLM signal-source calibration.
+# Not regenerable — keep tracked.
+!signal_compare/ground_truth.jsonl
+
+# Hand-curated acceptance-50 labels (Phase 3c step 5). Not regenerable — keep tracked.
+!acceptance_50/labels.jsonl

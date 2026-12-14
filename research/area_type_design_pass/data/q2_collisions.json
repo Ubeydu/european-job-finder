@@ -1,0 +1,210 @@
+{
+  "total_distinct_names": 2795,
+  "colliding_names": 20,
+  "pct_colliding": 0.72,
+  "collision_size_distribution": {
+    "2": 19,
+    "3": 1
+  },
+  "top_collisions": [
+    {
+      "name": "Berlin, Germany",
+      "per_type": [
+        [
+          "locality",
+          1195
+        ],
+        [
+          "administrative_area_level_1",
+          6
+        ]
+      ]
+    },
+    {
+      "name": "Lisbon, Portugal",
+      "per_type": [
+        [
+          "locality",
+          190
+        ],
+        [
+          "administrative_area_level_1",
+          13
+        ],
+        [
+          "administrative_area_level_2",
+          3
+        ]
+      ]
+    },
+    {
+      "name": "Kassel, Germany",
+      "per_type": [
+        [
+          "administrative_area_level_2",
+          65
+        ],
+        [
+          "locality",
+          59
+        ]
+      ]
+    },
+    {
+      "name": "Brandenburg, Germany",
+      "per_type": [
+        [
+          "administrative_area_level_1",
+          61
+        ],
+        [
+          "locality",
+          32
+        ]
+      ]
+    },
+    {
+      "name": "Braga, Portugal",
+      "per_type": [
+        [
+          "locality",
+          59
+        ],
+        [
+          "administrative_area_level_1",
+          15
+        ]
+      ]
+    },
+    {
+      "name": "Stockholm, Sweden",
+      "per_type": [
+        [
+          "locality",
+          63
+        ],
+        [
+          "administrative_area_level_1",
+          6
+        ]
+      ]
+    },
+    {
+      "name": "Würzburg, Germany",
+      "per_type": [
+        [
+          "locality",
+          59
+        ],
+        [
+          "administrative_area_level_3",
+          3
+        ]
+      ]
+    },
+    {
+      "name": "Freiburg, Germany",
+      "per_type": [
+        [
+          "locality",
+          28
+        ],
+        [
+          "administrative_area_level_2",
+          14
+        ]
+      ]
+    },
+    {
+      "name": "Peine, Germany",
+      "per_type": [
+        [
+          "administrative_area_level_3",
+          22
+        ],
+        [
+          "locality",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "Bratislava, Slovakia",
+      "per_type": [
+        [
+          "locality",
+          18
+        ],
+        [
+          "sublocality_level_1",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "Leer, Germany",
+      "per_type": [
+        [
+          "administrative_area_level_3",
+          14
+        ],
+        [
+          "locality",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "Pinneberg, Germany",
+      "per_type": [
+        [
+          "administrative_area_level_3",
+          7
+        ],
+        [
+          "locality",
+          7
+        ]
+      ]
+    },
+    {
+      "name": "Lörrach, Germany",
+      "per_type": [
+        [
+          "administrative_area_level_3",
+          7
+        ],
+        [
+          "locality",
+          4
+        ]
+      ]
+    },
+    {
+      "name": "Saarlouis, Germany",
+      "per_type": [
+        [
+          "administrative_area_level_3",
+          5
+        ],
+        [
+          "locality",
+          4
+        ]
+      ]
+    },
+    {
+      "name": "Washington, DC, USA",
+      "per_type": [
+        [
+          "locality",
+          5
+        ],
+        [
+          "administrative_area_level_1",
+          3
+        ]
+      ]
+    }
+  ]
+}

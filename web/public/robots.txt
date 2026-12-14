@@ -1,0 +1,4 @@
+# Portfolio/demo deployment (jobs.ubeyd.dev) — not a public job board.
+# Block all crawling; pages also carry <meta name="robots" content="noindex, nofollow">.
+User-agent: *
+Disallow: /

@@ -1,0 +1,339 @@
+{
+  "n_listings": 23563,
+  "per_area_type": [
+    {
+      "area_type": "locality",
+      "distinct_names": 2335,
+      "records_reachable": 20050,
+      "pct_of_corpus": 85.09
+    },
+    {
+      "area_type": "administrative_area_level_1",
+      "distinct_names": 162,
+      "records_reachable": 3191,
+      "pct_of_corpus": 13.54
+    },
+    {
+      "area_type": "country",
+      "distinct_names": 44,
+      "records_reachable": 3003,
+      "pct_of_corpus": 12.74
+    },
+    {
+      "area_type": "administrative_area_level_2",
+      "distinct_names": 120,
+      "records_reachable": 459,
+      "pct_of_corpus": 1.95
+    },
+    {
+      "area_type": "sublocality_level_1",
+      "distinct_names": 81,
+      "records_reachable": 328,
+      "pct_of_corpus": 1.39
+    },
+    {
+      "area_type": "global",
+      "distinct_names": 2,
+      "records_reachable": 205,
+      "pct_of_corpus": 0.87
+    },
+    {
+      "area_type": "administrative_area_level_3",
+      "distinct_names": 32,
+      "records_reachable": 125,
+      "pct_of_corpus": 0.53
+    },
+    {
+      "area_type": "neighborhood",
+      "distinct_names": 14,
+      "records_reachable": 51,
+      "pct_of_corpus": 0.22
+    },
+    {
+      "area_type": "sublocality_level_2",
+      "distinct_names": 13,
+      "records_reachable": 33,
+      "pct_of_corpus": 0.14
+    },
+    {
+      "area_type": "political",
+      "distinct_names": 5,
+      "records_reachable": 13,
+      "pct_of_corpus": 0.06
+    },
+    {
+      "area_type": "postal_town",
+      "distinct_names": 5,
+      "records_reachable": 12,
+      "pct_of_corpus": 0.05
+    },
+    {
+      "area_type": "continent",
+      "distinct_names": 3,
+      "records_reachable": 7,
+      "pct_of_corpus": 0.03
+    }
+  ],
+  "rule_coverage": [
+    {
+      "rule": "locality only",
+      "area_types": [
+        "locality"
+      ],
+      "distinct_typeahead_entries": 2335,
+      "records_reachable": 20050,
+      "pct_of_corpus": 85.09,
+      "records_unreachable": 3513
+    },
+    {
+      "rule": "locality + postal_town",
+      "area_types": [
+        "locality",
+        "postal_town"
+      ],
+      "distinct_typeahead_entries": 2340,
+      "records_reachable": 20061,
+      "pct_of_corpus": 85.14,
+      "records_unreachable": 3502
+    },
+    {
+      "rule": "locality + postal_town + admin_level_1",
+      "area_types": [
+        "administrative_area_level_1",
+        "locality",
+        "postal_town"
+      ],
+      "distinct_typeahead_entries": 2493,
+      "records_reachable": 22194,
+      "pct_of_corpus": 94.19,
+      "records_unreachable": 1369
+    },
+    {
+      "rule": "locality + postal_town + admin_1 + admin_2",
+      "area_types": [
+        "administrative_area_level_1",
+        "administrative_area_level_2",
+        "locality",
+        "postal_town"
+      ],
+      "distinct_typeahead_entries": 2609,
+      "records_reachable": 22528,
+      "pct_of_corpus": 95.61,
+      "records_unreachable": 1035
+    },
+    {
+      "rule": "locality + postal_town + admin_1/2/3",
+      "area_types": [
+        "administrative_area_level_1",
+        "administrative_area_level_2",
+        "administrative_area_level_3",
+        "locality",
+        "postal_town"
+      ],
+      "distinct_typeahead_entries": 2634,
+      "records_reachable": 22619,
+      "pct_of_corpus": 95.99,
+      "records_unreachable": 944
+    },
+    {
+      "rule": "locality + postal_town + admin_1/2/3 + sublocality_1",
+      "area_types": [
+        "administrative_area_level_1",
+        "administrative_area_level_2",
+        "administrative_area_level_3",
+        "locality",
+        "postal_town",
+        "sublocality_level_1"
+      ],
+      "distinct_typeahead_entries": 2714,
+      "records_reachable": 22887,
+      "pct_of_corpus": 97.13,
+      "records_unreachable": 676
+    },
+    {
+      "rule": "city-shaped + admin levels (no country/continent/global/political)",
+      "area_types": [
+        "administrative_area_level_1",
+        "administrative_area_level_2",
+        "administrative_area_level_3",
+        "locality",
+        "neighborhood",
+        "postal_town",
+        "sublocality_level_1",
+        "sublocality_level_2"
+      ],
+      "distinct_typeahead_entries": 2741,
+      "records_reachable": 22943,
+      "pct_of_corpus": 97.37,
+      "records_unreachable": 620
+    },
+    {
+      "rule": "everything except global/continent/political/country (still excludes those 'meta' tags)",
+      "area_types": [
+        "administrative_area_level_1",
+        "administrative_area_level_2",
+        "administrative_area_level_3",
+        "locality",
+        "neighborhood",
+        "postal_town",
+        "sublocality_level_1",
+        "sublocality_level_2"
+      ],
+      "distinct_typeahead_entries": 2741,
+      "records_reachable": 22943,
+      "pct_of_corpus": 97.37,
+      "records_unreachable": 620
+    }
+  ],
+  "prefix_typeahead_size": [
+    {
+      "prefix": "Berl",
+      "by_rule": {
+        "locality only": 2,
+        "locality + postal_town": 2,
+        "locality + postal_town + admin_level_1": 3,
+        "locality + postal_town + admin_1 + admin_2": 3,
+        "locality + postal_town + admin_1/2/3": 3
+      },
+      "examples_locality_only": [
+        "Berlin, Germany",
+        "Berlin, MD, USA"
+      ]
+    },
+    {
+      "prefix": "Mun",
+      "by_rule": {
+        "locality only": 1,
+        "locality + postal_town": 1,
+        "locality + postal_town + admin_level_1": 1,
+        "locality + postal_town + admin_1 + admin_2": 1,
+        "locality + postal_town + admin_1/2/3": 1
+      },
+      "examples_locality_only": [
+        "Munich, Germany"
+      ]
+    },
+    {
+      "prefix": "Par",
+      "by_rule": {
+        "locality only": 6,
+        "locality + postal_town": 6,
+        "locality + postal_town + admin_level_1": 6,
+        "locality + postal_town + admin_1 + admin_2": 6,
+        "locality + postal_town + admin_1/2/3": 6
+      },
+      "examples_locality_only": [
+        "Parchim, Germany",
+        "Pardubice, Czechia",
+        "Paris, France",
+        "Parma, OH, USA",
+        "Parndorf, Austria"
+      ]
+    },
+    {
+      "prefix": "Mad",
+      "by_rule": {
+        "locality only": 1,
+        "locality + postal_town": 1,
+        "locality + postal_town + admin_level_1": 1,
+        "locality + postal_town + admin_1 + admin_2": 1,
+        "locality + postal_town + admin_1/2/3": 1
+      },
+      "examples_locality_only": [
+        "Madrid, Spain"
+      ]
+    },
+    {
+      "prefix": "Lis",
+      "by_rule": {
+        "locality only": 3,
+        "locality + postal_town": 3,
+        "locality + postal_town + admin_level_1": 4,
+        "locality + postal_town + admin_1 + admin_2": 5,
+        "locality + postal_town + admin_1/2/3": 5
+      },
+      "examples_locality_only": [
+        "Lisbon, Portugal",
+        "Lisburn, UK",
+        "Lisses, France"
+      ]
+    },
+    {
+      "prefix": "Ams",
+      "by_rule": {
+        "locality only": 2,
+        "locality + postal_town": 2,
+        "locality + postal_town + admin_level_1": 2,
+        "locality + postal_town + admin_1 + admin_2": 2,
+        "locality + postal_town + admin_1/2/3": 2
+      },
+      "examples_locality_only": [
+        "Amstelveen, Netherlands",
+        "Amsterdam, Netherlands"
+      ]
+    },
+    {
+      "prefix": "Ber",
+      "by_rule": {
+        "locality only": 12,
+        "locality + postal_town": 12,
+        "locality + postal_town + admin_level_1": 13,
+        "locality + postal_town + admin_1 + admin_2": 14,
+        "locality + postal_town + admin_1/2/3": 14
+      },
+      "examples_locality_only": [
+        "Bergen, Norway",
+        "Bergheim, Germany",
+        "Bergisch Gladbach, Germany",
+        "Bergkamen, Germany",
+        "Bergneustadt, Germany"
+      ]
+    },
+    {
+      "prefix": "Lon",
+      "by_rule": {
+        "locality only": 4,
+        "locality + postal_town": 4,
+        "locality + postal_town + admin_level_1": 4,
+        "locality + postal_town + admin_1 + admin_2": 4,
+        "locality + postal_town + admin_1/2/3": 4
+      },
+      "examples_locality_only": [
+        "London Colney, St Albans, UK",
+        "London, CA, USA",
+        "London, UK",
+        "Longford, UK"
+      ]
+    },
+    {
+      "prefix": "Stoc",
+      "by_rule": {
+        "locality only": 4,
+        "locality + postal_town": 4,
+        "locality + postal_town + admin_level_1": 5,
+        "locality + postal_town + admin_1 + admin_2": 5,
+        "locality + postal_town + admin_1/2/3": 5
+      },
+      "examples_locality_only": [
+        "Stockach, Germany",
+        "Stockelsdorf, Germany",
+        "Stockholm, Sweden",
+        "Stockport, UK"
+      ]
+    },
+    {
+      "prefix": "Hels",
+      "by_rule": {
+        "locality only": 2,
+        "locality + postal_town": 2,
+        "locality + postal_town + admin_level_1": 2,
+        "locality + postal_town + admin_1 + admin_2": 2,
+        "locality + postal_town + admin_1/2/3": 2
+      },
+      "examples_locality_only": [
+        "Helsingborg, Sweden",
+        "Helsinki, Finland"
+      ]
+    }
+  ]
+}

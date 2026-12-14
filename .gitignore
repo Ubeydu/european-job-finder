@@ -1,0 +1,44 @@
+# OS noise (project-wide; web/.gitignore only covers these inside web/)
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+desktop.ini
+
+# IDE / Editor (project-wide; web/.gitignore only covers these inside web/)
+.idea/
+.vscode/
+.fleet/
+.nova/
+.zed/
+*.swp
+*.swo
+*~
+
+# Python artifacts (research/ uses Python)
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+
+# Research data dirs — bulky, regenerable from scripts in research/
+# Tactical sample (~19M): regenerate via crawl_sample.py
+# Filtered crawl (~3.6G): regenerate via filtered_crawl.py + filtered_per_job.py
+research/raw/
+research/tactical_sample/
+research/relevance_probe/
+research/filtered_crawl/
+# FTS5 spike DBs (regenerable via research/search_spike/fts_spike.py)
+research/search_spike/data/
+
+# Logs anywhere
+*.log
+
+# Claude Code per-user project settings (permissions allowlist etc.)
+.claude/settings.local.json
+
+# Hashnode blog publishing secrets — used by /publish-post; NEVER commit.
+# (root .env is not otherwise ignored here; web/.gitignore only covers web/.)
+/blog/.env
+/blog/.env.*
+!/blog/.env.example

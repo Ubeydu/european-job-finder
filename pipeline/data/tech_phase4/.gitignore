@@ -1,0 +1,6 @@
+*.jsonl
+*.json
+# curate_output.py is a regenerable build artifact (re-create with
+# `python tech_vocabulary_curate.py`); the source of truth for curation rules
+# is pipeline/tech_vocabulary_curate.py.
+*.py

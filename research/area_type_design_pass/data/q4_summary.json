@@ -1,0 +1,29 @@
+{
+  "n_listings": 23563,
+  "records_with_locality": 20050,
+  "records_without_locality": 3513,
+  "pct_without_locality": 14.91,
+  "no_locality_area_type_counts": {
+    "administrative_area_level_1": 2133,
+    "country": 763,
+    "administrative_area_level_2": 350,
+    "sublocality_level_1": 277,
+    "global": 103,
+    "administrative_area_level_3": 96,
+    "neighborhood": 36,
+    "sublocality_level_2": 20,
+    "postal_town": 11,
+    "political": 5,
+    "continent": 2
+  },
+  "best_fallback_distribution": {
+    "administrative_area_level_1": 2103,
+    "country": 618,
+    "administrative_area_level_2": 350,
+    "sublocality_level_1": 277,
+    "administrative_area_level_3": 96,
+    "neighborhood": 36,
+    "(none)": 22,
+    "postal_town": 11
+  }
+}

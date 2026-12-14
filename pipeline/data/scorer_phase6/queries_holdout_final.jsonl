@@ -1,0 +1,5 @@
+{"id": "holdout_B", "stratum": "B", "query": "Team Lead", "_source_listing_id": 76926394, "_source_title": "Sales Team Lead"}
+{"id": "holdout_C", "stratum": "C", "query": "kubernetes"}
+{"id": "holdout_D", "stratum": "D", "query": "Data Scientist"}
+{"id": "holdout_E", "stratum": "E", "query": "react", "countries": ["Netherlands"]}
+{"id": "holdout_F", "stratum": "F", "query": "controller", "roles_top_level": [19]}

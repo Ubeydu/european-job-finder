@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>imaginejobs · atelier · FE-4</title>
+
+  <!-- Tailwind CDN (we'll port to the Vite build when components are extracted) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial type: Newsreader for display, Geist for UI, Geist Mono for metadata -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* warm paper palette — closer to a printed page than a slate dashboard */
+      --paper:        #FAF7F1;
+      --paper-deep:   #F1EBDE;
+      --card:         #FFFFFF;
+      --ink:          #1A1817;
+      --ink-soft:     #3D3633;
+      --ink-muted:    #6E635D;
+      --ink-faint:    #A29A93;
+      --rule:         #E5DDD0;
+      --rule-soft:    #EEE7D8;
+      /* single accent — deep oxblood, used sparingly */
+      --accent:       #6E1F2B;
+      --accent-soft:  #9B4A55;
+      --accent-tint:  #F5E8EA;
+      /* muted semantic — for positive / ambiguous T19 evidence */
+      --positive:     #3D5A3D;
+      --positive-tint:#E8EFE3;
+      --warning:      #8B6B2C;
+      --warning-tint: #F4ECDA;
+    }
+
+    html, body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* near-invisible paper grain — gives warmth without busy-ness */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .font-display { font-family: 'Newsreader', 'Iowan Old Style', Georgia, serif; font-feature-settings: 'kern', 'liga', 'onum'; }
+    .font-mono    { font-family: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace; }
+
+    /* uppercase + tracking utility (used for section labels & meta).
+       v2 legibility pass: was `font-variant: all-small-caps` — Geist Mono lacks true
+       OpenType smcp glyphs, so the browser was downscaling uppercase forms into anemic
+       strokes at 10-11px. Real uppercase glyphs render at their designed weight at any size. */
+    .sc { text-transform: uppercase; letter-spacing: 0.10em; }
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    /* page-load stagger — newspaper "ink settling" reveal */
+    @keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .rise { animation: rise .55s cubic-bezier(.2,.6,.2,1) both; }
+
+    /* every <button> should advertise itself as clickable — no exceptions. */
+    button:not(:disabled) { cursor: pointer; }
+
+    /* card hover-lift — applies to ResultCards and ClusterCards. 2px translate +
+       border-color shift to ink-faint. no box-shadow elevation (keeps the
+       newspaper register; cluster paper-stack shadows lift WITH the card). */
+    .card-hover {
+      transition: transform 200ms cubic-bezier(.2,.6,.2,1), border-color 200ms ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      border-color: var(--ink-faint);
+    }
+
+    /* skeleton shimmer — slow, paper-damp not gpu-rave */
+    @keyframes shimmer {
+      0%   { background-position: -160% 0; }
+      100% { background-position: 160% 0; }
+    }
+    .shimmer {
+      background: linear-gradient(90deg, var(--rule-soft) 0%, var(--paper) 50%, var(--rule-soft) 100%);
+      background-size: 200% 100%;
+      animation: shimmer 2.6s ease-in-out infinite;
+    }
+
+    /* the press-stamp Apply button — confident, not shouty */
+    .stamp {
+      background: var(--ink);
+      color: var(--paper);
+      transition: background 160ms ease, transform 90ms ease;
+      letter-spacing: 0.16em;
+    }
+    .stamp:hover { background: var(--accent); }
+    .stamp:active { transform: translateY(1px); }
+    .stamp:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* cluster card — single paper-edge offset hints "there's more" */
+    .cluster-stack {
+      position: relative;
+      box-shadow:
+        0 4px 0 -1px var(--paper),
+        0 4px 0 0 var(--rule),
+        0 8px 0 -1px var(--paper),
+        0 8px 0 0 var(--rule-soft);
+    }
+    .cluster-stack.expanded {
+      box-shadow: none;
+    }
+
+    /* chevron toggle */
+    .cluster-chev { transition: transform 220ms cubic-bezier(.2,.6,.2,1); }
+    .cluster-stack.expanded .cluster-chev { transform: rotate(180deg); }
+    .cluster-members {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 260ms ease-out;
+    }
+    .cluster-stack.expanded .cluster-members { max-height: 800px; }
+
+    /* filter chip — bracketed rectangle, ×-button highlight */
+    .chip { transition: border-color 140ms ease, background 140ms ease, color 140ms ease; }
+    .chip:hover { border-color: var(--ink-muted); }
+    .chip-x { transition: background 120ms ease, color 120ms ease; }
+    .chip:hover .chip-x { color: var(--accent); }
+    .chip-x:hover { background: var(--accent-tint) !important; color: var(--accent) !important; }
+
+    /* card title link underline — accent decoration on hover */
+    a.title-link { text-decoration: none; color: inherit; }
+    a.title-link:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+
+    /* tech & state chip */
+    .tag-chip {
+      background: var(--paper-deep);
+      color: var(--ink-soft);
+    }
+
+    /* hide scrollbar on the .cluster-members overflow during transition */
+    .cluster-members::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="relative">
+
+<!-- ────────────────────────────────────────────────────────────
+     MASTHEAD
+     ──────────────────────────────────────────────────────────── -->
+<header class="relative z-10 max-w-[1100px] mx-auto pt-14 pb-7 px-6 rise">
+  <div class="flex items-end justify-between gap-6 pb-4 border-b border-[color:var(--ink)]">
+    <div>
+      <div class="sc font-mono text-[10px] text-[color:var(--ink-muted)] mb-2">imaginejobs · atelier</div>
+      <h1 class="font-display text-[44px] leading-[0.96] tracking-tight">FE‑4 &middot; Atomic components</h1>
+    </div>
+    <div class="text-right shrink-0">
+      <div class="sc font-mono text-[10px] text-[color:var(--ink-muted)]">Edition V1.b · 2026‑05‑13 · legibility pass</div>
+      <div class="font-mono text-[10px] text-[color:var(--ink-faint)] mt-1">Issue #61 · ResultCard · ClusterCard · FilterChip · Badge · States</div>
+    </div>
+  </div>
+  <p class="font-display italic text-[15.5px] leading-snug text-[color:var(--ink-muted)] mt-4 max-w-[64ch]">
+    A visual draft for the five atomic components. Real corpus data throughout. Soft‑evidence
+    doctrine on every conditional surface — the candidate decides, we surface what differs.
+  </p>
+</header>
+
+<!-- ────────────────────────────────────────────────────────────
+     § 01 — RESULTCARD
+     Three variants: plain · +relocation · +sponsorship+relocation
+     ──────────────────────────────────────────────────────────── -->
+<section class="relative z-10 max-w-[1100px] mx-auto px-6 pt-12 pb-14 rise" style="animation-delay:.05s">
+
+  <div class="flex items-baseline gap-4 mb-7">
+    <span class="font-mono text-[11px] sc text-[color:var(--ink-faint)] tnum">§ 01</span>
+    <h2 class="font-display text-[22px]">ResultCard</h2>
+    <div class="flex-1 border-t border-[color:var(--rule)]"></div>
+    <span class="font-mono text-[10px] sc text-[color:var(--ink-faint)]">single canonical &middot; cluster_size = 1</span>
+  </div>
+
+  <!-- VARIANT A — plain (no T19 data; badge row omitted entirely per decision C) -->
+  <article class="card-hover bg-[color:var(--card)] border border-[color:var(--rule)] mb-7">
+
+    <!-- header strip: org + country on left, base chips on right -->
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-3 border-b border-[color:var(--rule-soft)]">
+      <div class="flex items-baseline gap-3 min-w-0">
+        <span class="font-mono sc text-[12px] tracking-[0.14em] text-[color:var(--ink-soft)]">Vinted</span>
+        <span class="font-mono text-[10px] text-[color:var(--ink-faint)]">·</span>
+        <span class="font-mono sc text-[12px] text-[color:var(--ink-muted)]">Lithuania</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="font-mono sc text-[11.5px] text-[color:var(--ink-soft)] border border-[color:var(--rule)] px-1.5 py-0.5">Senior</span>
+        <span class="font-mono sc text-[11.5px] text-[color:var(--ink-soft)] border border-[color:var(--rule)] px-1.5 py-0.5">On‑site</span>
+        <span class="font-mono sc text-[11.5px] text-[color:var(--ink-soft)] border border-[color:var(--rule)] px-1.5 py-0.5">EN</span>
+      </div>
+    </div>
+
+    <!-- title block -->
+    <div class="px-6 pt-5 pb-3">
+      <h3 class="font-display text-[25px] leading-[1.15] tracking-[-0.005em]">
+        <a href="/jobs/77928624" class="title-link">Senior Backend Engineer, Order</a>
+      </h3>
+      <div class="mt-2 flex items-center flex-wrap gap-x-2 gap-y-1 text-[12px] text-[color:var(--ink-muted)]">
+        <span class="font-mono text-[11px]">id 77928624</span>
+        <span class="text-[color:var(--ink-faint)]">·</span>
+        <span>Software &amp; Data Engineering <span class="text-[color:var(--ink-faint)]">›</span> Backend Engineering</span>
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-[color:var(--positive)] ml-1" title="role match · high confidence (heuristic)"></span>
+      </div>
+    </div>
+
+    <!-- description preview -->
+    <p class="px-6 text-[13.5px] leading-[1.6] text-[color:var(--ink-soft)] mb-4 max-w-[78ch]">
+      Brief info about Vinted. Our mission is to make second‑hand the first choice, and we're looking
+      for people who want to help us get there. Every day, we work together to help our members buy
+      and sell pre‑loved clothing and lifestyle items, giving each piece a second life…
+    </p>
+
+    <!-- tech chips — mono lozenges, paper-deep bg -->
+    <div class="px-6 pb-5 flex flex-wrap gap-1.5">
+      <span class="tag-chip font-mono text-[11px] tracking-wide px-2 py-0.5">Go</span>
+      <span class="tag-chip font-mono text-[11px] tracking-wide px-2 py-0.5">Ruby</span>
+      <span class="tag-chip font-mono text-[11px] tracking-wide px-2 py-0.5">MySQL</span>
+      <span class="tag-chip font-mono text-[11px] tracking-wide px-2 py-0.5">Redis</span>
+      <span class="tag-chip font-mono text-[11px] tracking-wide px-2 py-0.5">Temporal</span>
+      <span class="font-mono text-[11px] tracking-wide text-[color:var(--ink-faint)] hover:text-[color:var(--ink-soft)] cursor-pointer px-2 py-0.5 transition-colors">+9 more</span>
+    </div>
+
+    <!-- footer: comp on left, Apply press-stamp on right -->
+    <div class="px-6 py-4 border-t border-[color:var(--rule-soft)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <div class="font-mono sc text-[11px] text-[color:var(--ink-faint)]">Compensation &middot; annual</div>
+        <div class="font-mono tnum text-[15px] mt-0.5">€65,420 – €88,420</div>
+      </div>
+      <a href="#" class="stamp inline-flex items-center gap-2 px-5 py-2 sc text-[13px] font-medium self-start sm:self-auto">
+        Read more<span class="font-mono inline-block text-[1.4em] leading-none -translate-y-[2px]">↗</span>
+      </a>
+    </div>
+  </article>
+
+  <!-- VARIANT B — relocation badge only -->
+  <article class="card-hover bg-[color:var(--card)] border border-[color:var(--rule)] mb-7">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-3 border-b border-[color:var(--rule-soft)]">
+      <div class="flex items-baseline gap-3 min-w-0">
+        <span class="font-mono sc text-[12px] tracking-[0.14em] text-[color:var(--ink-soft)]">Vinted</span>
+        <span class="font-mono text-[10px] text-[color:var(--ink-faint)]">·</span>
+        <span class="font-mono sc text-[12px] text-[color:var(--ink-muted)]">Lithuania</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="font-mono sc text-[11.5px] text-[color:var(--ink-soft)] border border-[color:var(--rule)] px-1.5 py-0.5">Senior</span>
+        <span class="font-mono sc text-[11.5px] text-[color:var(--ink-soft)] border border-[color:var(--rule)] px-1.5 py-0.5">On‑site</span>
+        <span class="font-mono sc text-[11.5px] text-[color:var(--ink-soft)] border border-[color:var(--rule)] px-1.5 py-0.5">EN</span>
+      </div>
+    </div>
+    <div class="px-6 pt-5 pb-3">
+      <h3 class="font-display text-[25px] leading-[1.15] tracking-[-0.005em]">
+        <a href="/jobs/77928624" class="title-link">Senior Backend Engineer, Order</a>
+      </h3>
+      <div class="mt-2 flex items-center flex-wrap gap-x-2 gap-y-1 text-[12px] text-[color:var(--ink-muted)]">
+        <span class="font-mono text-[11px]">id 77928624</span>
+        <span class="text-[color:var(--ink-faint)]">·</span>
+        <span>Software &amp; Data Engineering <span class="text-[color:var(--ink-faint)]">›</span> Backend Engineering</span>
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-[color:var(--positive)] ml-1" title="role match · high confidence (heuristic)"></span>
+      </div>
+    </div>
+    <p class="px-6 text-[13.5px] leading-[1.6] text-[color:var(--ink-soft)] mb-4 max-w-[78ch]">
+      Brief info about Vinted. Our mission is to make second‑hand the first choice, and we're looking
+      for people who want to help us get there. Every day, we work together to help our members buy
+      and sell pre‑loved clothing and lifestyle items, giving each piece a second life…
+    </p>
+    <div class="px-6 pb-3 flex flex-wrap gap-1.5">
+      <span class="tag-chip font-mono text-[11px] tracking-wide px-2 py-0.5">Go</span>
+      <span class="tag-chip font-mono text-[11px] tracking-wide px-2 py-0.5">Ruby</span>
+      <span class="tag-chip font-mono text-[11px] tracking-wide px-2 py-0.5">MySQL</span>
+      <span class="tag-chip font-mono text-[11px] tracking-wide px-2 py-0.5">Redis</span>
+      <span class="tag-chip font-mono text-[11px] tracking-wide px-2 py-0.5">Temporal</span>
+      <span class="font-mono text-[11px] tracking-wide text-[color:var(--ink-faint)] hover:text-[color:var(--ink-soft)] cursor-pointer px-2 py-0.5 transition-colors">+9 more</span>
+    </div>
+    <!-- T19 badges row (rendered only because data is non-null per decision C) -->
+    <div class="px-6 pb-5 flex flex-wrap gap-2">
+      <span class="inline-flex items-center gap-1.5 text-[11px] text-[color:var(--positive)] bg-[color:var(--positive-tint)] border border-[color:var(--positive)] border-opacity-30 px-2 py-0.5">
+        <span class="font-mono text-[10px]">✓</span>
+        <span class="sc tracking-wider">Mentions relocation package</span>
+      </span>
+    </div>
+    <div class="px-6 py-4 border-t border-[color:var(--rule-soft)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <div class="font-mono sc text-[11px] text-[color:var(--ink-faint)]">Compensation &middot; annual</div>
+        <div class="font-mono tnum text-[15px] mt-0.5">€65,420 – €88,420</div>
+      </div>
+      <a href="#" class="stamp inline-flex items-center gap-2 px-5 py-2 sc text-[13px] font-medium self-start sm:self-auto">
+        Read more<span class="font-mono inline-block text-[1.4em] leading-none -translate-y-[2px]">↗</span>
+      </a>
+    </div>
+  </article>
+
+  <!-- VARIANT C — both T19 badges -->
+  <article class="card-hover bg-[color:var(--card)] border border-[color:var(--rule)] mb-2">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-3 border-b border-[color:var(--rule-soft)]">
+      <div class="flex items-baseline gap-3 min-w-0">
+        <span class="font-mono sc text-[12px] tracking-[0.14em] text-[color:var(--ink-soft)]">Vinted</span>
+        <span class="font-mono text-[10px] text-[color:var(--ink-faint)]">·</span>
+        <span class="font-mono sc text-[12px] text-[color:var(--ink-muted)]">Lithuania</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="font-mono sc text-[11.5px] text-[color:var(--ink-soft)] border border-[color:var(--rule)] px-1.5 py-0.5">Senior</span>
+        <span class="font-mono sc text-[11.5px] text-[color:var(--ink-soft)] border border-[color:var(--rule)] px-1.5 py-0.5">On‑site</span>
+        <span class="font-mono sc text-[11.5px] text-[color:var(--ink-soft)] border border-[color:var(--rule)] px-1.5 py-0.5">EN</span>
+      </div>
+    </div>
+    <div class="px-6 pt-5 pb-3">
+      <h3 class="font-display text-[25px] leading-[1.15] tracking-[-0.005em]">
+        <a href="/jobs/77928624" class="title-link">Senior Backend Engineer, Order</a>
+      </h3>
+      <div class="mt-2 flex items-center flex-wrap gap-x-2 gap-y-1 text-[12px] text-[color:var(--ink-muted)]">
+        <span class="font-mono text-[11px]">id 77928624</span>
+        <span class="text-[color:var(--ink-faint)]">·</span>
+        <span>Software &amp; Data Engineering <span class="text-[color:var(--ink-faint)]">›</span> Backend Engineering</span>
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-[color:var(--positive)] ml-1" title="role match · high confidence (heuristic)"></span>
+      </div>
+    </div>
+    <p class="px-6 text-[13.5px] leading-[1.6] text-[color:var(--ink-soft)] mb-4 max-w-[78ch]">
+      Brief info about Vinted. Our mission is to make second‑hand the first choice, and we're looking
+      for people who want to help us get there. Every day, we work together to help our members buy
+      and sell pre‑loved clothing and lifestyle items, giving each piece a second life…
+    </p>
+    <div class="px-6 pb-3 flex flex-wrap gap-1.5">
+      <span class="tag-chip font-mono text-[11px] tracking-wide px-2 py-0.5">Go</span>
+      <span class="tag-chip font-mono text-[11px] tracking-wide px-2 py-0.5">Ruby</span>
+      <span class="tag-chip font-mono text-[11px] tracking-wide px-2 py-0.5">MySQL</span>
+      <span class="tag-chip font-mono text-[11px] tracking-wide px-2 py-0.5">Redis</span>
+      <span class="tag-chip font-mono text-[11px] tracking-wide px-2 py-0.5">Temporal</span>
+      <span class="font-mono text-[11px] tracking-wide text-[color:var(--ink-faint)] hover:text-[color:var(--ink-soft)] cursor-pointer px-2 py-0.5 transition-colors">+9 more</span>
+    </div>
+    <div class="px-6 pb-5 flex flex-wrap gap-2">
+      <span class="inline-flex items-center gap-1.5 text-[11px] text-[color:var(--positive)] bg-[color:var(--positive-tint)] border border-[color:var(--positive)] border-opacity-30 px-2 py-0.5">
+        <span class="font-mono text-[10px]">✓</span>
+        <span class="sc tracking-wider">Mentions visa sponsorship</span>
+      </span>
+      <span class="inline-flex items-center gap-1.5 text-[11px] text-[color:var(--positive)] bg-[color:var(--positive-tint)] border border-[color:var(--positive)] border-opacity-30 px-2 py-0.5">
+        <span class="font-mono text-[10px]">✓</span>
+        <span class="sc tracking-wider">Mentions relocation package</span>
+      </span>
+    </div>
+    <div class="px-6 py-4 border-t border-[color:var(--rule-soft)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <div class="font-mono sc text-[11px] text-[color:var(--ink-faint)]">Compensation &middot; annual</div>
+        <div class="font-mono tnum text-[15px] mt-0.5">€65,420 – €88,420</div>
+      </div>
+      <a href="#" class="stamp inline-flex items-center gap-2 px-5 py-2 sc text-[13px] font-medium self-start sm:self-auto">
+        Read more<span class="font-mono inline-block text-[1.4em] leading-none -translate-y-[2px]">↗</span>
+      </a>
+    </div>
+  </article>
+
+  <p class="font-mono text-[10px] sc text-[color:var(--ink-faint)] mt-3">
+    Variant a · plain &nbsp;&middot;&nbsp; Variant b · + relocation &nbsp;&middot;&nbsp; Variant c · + sponsorship + relocation
+  </p>
+</section>
+
+<!-- ────────────────────────────────────────────────────────────
+     § 02 — CLUSTERCARD (collapsed)
+     Postbote 264-cluster (massive) + Sonova 15-cluster (modest)
+     ──────────────────────────────────────────────────────────── -->
+<section class="relative z-10 max-w-[1100px] mx-auto px-6 pt-12 pb-14 rise" style="animation-delay:.10s">
+
+  <div class="flex items-baseline gap-4 mb-7">
+    <span class="font-mono text-[11px] sc text-[color:var(--ink-faint)] tnum">§ 02</span>
+    <h2 class="font-display text-[22px]">ClusterCard <span class="font-display italic text-[color:var(--ink-muted)] text-[18px]">— collapsed</span></h2>
+    <div class="flex-1 border-t border-[color:var(--rule)]"></div>
+    <span class="font-mono text-[10px] sc text-[color:var(--ink-faint)]">tap card or chevron to expand</span>
+  </div>
+
+  <!-- POSTBOTE 264-cluster (massive scale demo) -->
+  <article class="card-hover cluster-stack bg-[color:var(--card)] border border-[color:var(--rule)] mb-12 cursor-pointer select-none" onclick="toggleCluster(this, event)">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-3 border-b border-[color:var(--rule-soft)]">
+      <div class="flex items-baseline gap-3 min-w-0">
+        <span class="font-mono sc text-[12px] tracking-[0.14em] text-[color:var(--ink-soft)]">Deutsche Post</span>
+        <span class="font-mono text-[10px] text-[color:var(--ink-faint)]">·</span>
+        <span class="font-mono sc text-[12px] text-[color:var(--ink-muted)]">Germany</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="font-mono sc text-[11.5px] text-[color:var(--ink-soft)] border border-[color:var(--rule)] px-1.5 py-0.5">Entry</span>
+        <span class="font-mono sc text-[11.5px] text-[color:var(--ink-soft)] border border-[color:var(--rule)] px-1.5 py-0.5">On‑site</span>
+        <span class="font-mono sc text-[11.5px] text-[color:var(--ink-soft)] border border-[color:var(--rule)] px-1.5 py-0.5">DE</span>
+      </div>
+    </div>
+
+    <div class="px-6 pt-5 pb-3">
+      <h3 class="font-display text-[25px] leading-[1.15] tracking-[-0.005em]">
+        Postbote für Pakete und Briefe (m/w/d)
+      </h3>
+      <div class="mt-2 flex items-center flex-wrap gap-x-2 gap-y-1 text-[12px] text-[color:var(--ink-muted)]">
+        <span class="font-mono text-[11px]">id 74510676</span>
+        <span class="text-[color:var(--ink-faint)]">·</span>
+        <span>Postal Delivery <span class="text-[color:var(--ink-faint)]">›</span> Postal Carrier</span>
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-[color:var(--positive)] ml-1" title="role match · high confidence (heuristic)"></span>
+      </div>
+    </div>
+
+    <!-- Cluster banner — the headline news of this card -->
+    <div class="px-6 py-3 mx-6 mb-4 border-y border-[color:var(--rule)] bg-[color:var(--paper)] flex items-center justify-between gap-4">
+      <div class="flex items-baseline gap-3 min-w-0">
+        <span class="font-mono tnum text-[15px] text-[color:var(--ink)]">+263</span>
+        <span class="font-display italic text-[14px] text-[color:var(--ink-soft)]">similar &mdash; across 71 cities in Germany</span>
+      </div>
+      <button type="button" aria-label="expand cluster" class="cluster-chev shrink-0 text-[color:var(--ink-muted)] hover:text-[color:var(--accent)] transition-colors" onclick="toggleCluster(this.closest('.cluster-stack'), event); event.stopPropagation();">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- expanded sub-row list (one card type, atelier-only collapsed here for the massive demo) -->
+    <div class="cluster-members px-6">
+      <ul class="border-t border-[color:var(--rule-soft)] -mt-1 mb-4">
+        <li class="flex items-center justify-between gap-4 py-2.5 border-b border-[color:var(--rule-soft)]">
+          <div class="min-w-0">
+            <div class="font-display text-[14.5px] truncate">Postbote für Pakete und Briefe in Grevesmühlen (m/w/d)</div>
+            <div class="font-mono text-[12px] sc text-[color:var(--ink-faint)] mt-0.5">id 74510682 · Grevesmühlen</div>
+          </div>
+          <a href="#" onclick="event.stopPropagation()" class="font-mono sc text-[10px] text-[color:var(--ink-soft)] hover:text-[color:var(--accent)] tracking-widest shrink-0">Read more <span class="inline-block text-[1.4em] leading-none -translate-y-[2px]">↗</span></a>
+        </li>
+        <li class="flex items-center justify-between gap-4 py-2.5 border-b border-[color:var(--rule-soft)]">
+          <div class="min-w-0">
+            <div class="font-display text-[14.5px] truncate">Postbote für Pakete und Briefe (m/w/d)</div>
+            <div class="font-mono text-[12px] sc text-[color:var(--ink-faint)] mt-0.5">id 74510723 · Laufenburg</div>
+          </div>
+          <a href="#" onclick="event.stopPropagation()" class="font-mono sc text-[10px] text-[color:var(--ink-soft)] hover:text-[color:var(--accent)] tracking-widest shrink-0">Read more <span class="inline-block text-[1.4em] leading-none -translate-y-[2px]">↗</span></a>
+        </li>
+        <li class="flex items-center justify-between gap-4 py-2.5 border-b border-[color:var(--rule-soft)]">
+          <div class="min-w-0">
+            <div class="font-display text-[14.5px] truncate">Postbote für Pakete und Briefe (m/w/d) in Bochum‑Altenbochum</div>
+            <div class="font-mono text-[12px] sc text-[color:var(--ink-faint)] mt-0.5">id 74510742 · Bochum‑Altenbochum</div>
+          </div>
+          <a href="#" onclick="event.stopPropagation()" class="font-mono sc text-[10px] text-[color:var(--ink-soft)] hover:text-[color:var(--accent)] tracking-widest shrink-0">Read more <span class="inline-block text-[1.4em] leading-none -translate-y-[2px]">↗</span></a>
+        </li>
+        <li class="flex items-center justify-between gap-4 py-2.5 border-b border-[color:var(--rule-soft)]">
+          <div class="min-w-0">
+            <div class="font-display text-[14.5px] truncate">Postbote für Pakete und Briefe (m/w/d) in Dortmund‑Lütgendortmund</div>
+            <div class="font-mono text-[12px] sc text-[color:var(--ink-faint)] mt-0.5">id 74510758 · Dortmund‑Lütgendortmund</div>
+          </div>
+          <a href="#" onclick="event.stopPropagation()" class="font-mono sc text-[10px] text-[color:var(--ink-soft)] hover:text-[color:var(--accent)] tracking-widest shrink-0">Read more <span class="inline-block text-[1.4em] leading-none -translate-y-[2px]">↗</span></a>
+        </li>
+        <li class="flex items-center justify-between gap-4 py-2.5">
+          <div class="min-w-0">
+            <div class="font-display italic text-[13px] text-[color:var(--ink-muted)] truncate">+ 259 more in this cluster</div>
+            <div class="font-mono text-[12px] sc text-[color:var(--ink-faint)] mt-0.5">Scroll inside cluster to load more</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- SONOVA 15-cluster (modest scale demo) -->
+  <article class="card-hover cluster-stack bg-[color:var(--card)] border border-[color:var(--rule)] cursor-pointer select-none" onclick="toggleCluster(this, event)">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-3 border-b border-[color:var(--rule-soft)]">
+      <div class="flex items-baseline gap-3 min-w-0">
+        <span class="font-mono sc text-[12px] tracking-[0.14em] text-[color:var(--ink-soft)]">Sonova Group</span>
+        <span class="font-mono text-[10px] text-[color:var(--ink-faint)]">·</span>
+        <span class="font-mono sc text-[12px] text-[color:var(--ink-muted)]">France</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="font-mono sc text-[11.5px] text-[color:var(--ink-soft)] border border-[color:var(--rule)] px-1.5 py-0.5">Associate</span>
+        <span class="font-mono sc text-[11.5px] text-[color:var(--ink-soft)] border border-[color:var(--rule)] px-1.5 py-0.5">On‑site</span>
+        <span class="font-mono sc text-[11.5px] text-[color:var(--ink-soft)] border border-[color:var(--rule)] px-1.5 py-0.5">FR</span>
+      </div>
+    </div>
+
+    <div class="px-6 pt-5 pb-3">
+      <h3 class="font-display text-[25px] leading-[1.15] tracking-[-0.005em]">
+        Audiologist EPINAL
+      </h3>
+      <div class="mt-2 flex items-center flex-wrap gap-x-2 gap-y-1 text-[12px] text-[color:var(--ink-muted)]">
+        <span class="font-mono text-[11px]">id 55831034</span>
+        <span class="text-[color:var(--ink-faint)]">·</span>
+        <span>Healthcare <span class="text-[color:var(--ink-faint)]">›</span> Audiologist</span>
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-[color:var(--positive)] ml-1" title="role match · high confidence (heuristic)"></span>
+      </div>
+    </div>
+
+    <div class="px-6 py-3 mx-6 mb-4 border-y border-[color:var(--rule)] bg-[color:var(--paper)] flex items-center justify-between gap-4">
+      <div class="flex items-baseline gap-3 min-w-0">
+        <span class="font-mono tnum text-[15px] text-[color:var(--ink)]">+14</span>
+        <span class="font-display italic text-[14px] text-[color:var(--ink-soft)]">similar &mdash; across 15 French sites</span>
+      </div>
+      <button type="button" aria-label="expand cluster" class="cluster-chev shrink-0 text-[color:var(--ink-muted)] hover:text-[color:var(--accent)] transition-colors" onclick="toggleCluster(this.closest('.cluster-stack'), event); event.stopPropagation();">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="cluster-members px-6">
+      <ul class="border-t border-[color:var(--rule-soft)] -mt-1 mb-4">
+        <li class="flex items-center justify-between gap-4 py-2.5 border-b border-[color:var(--rule-soft)]">
+          <div class="min-w-0">
+            <div class="font-display text-[14.5px] truncate">Audioprothésiste H/F CDI STRASBOURG (67)</div>
+            <div class="font-mono text-[12px] sc text-[color:var(--ink-faint)] mt-0.5">id 60375938</div>
+          </div>
+          <a href="#" onclick="event.stopPropagation()" class="font-mono sc text-[10px] text-[color:var(--ink-soft)] hover:text-[color:var(--accent)] tracking-widest shrink-0">Read more <span class="inline-block text-[1.4em] leading-none -translate-y-[2px]">↗</span></a>
+        </li>
+        <li class="flex items-center justify-between gap-4 py-2.5 border-b border-[color:var(--rule-soft)]">
+          <div class="min-w-0">
+            <div class="font-display text-[14.5px] truncate">Audioprothésiste CDD H/F PARIS 20</div>
+            <div class="font-mono text-[12px] sc text-[color:var(--ink-faint)] mt-0.5">id 61454551</div>
+          </div>
+          <a href="#" onclick="event.stopPropagation()" class="font-mono sc text-[10px] text-[color:var(--ink-soft)] hover:text-[color:var(--accent)] tracking-widest shrink-0">Read more <span class="inline-block text-[1.4em] leading-none -translate-y-[2px]">↗</span></a>
+        </li>
+        <li class="flex items-center justify-between gap-4 py-2.5 border-b border-[color:var(--rule-soft)]">
+          <div class="min-w-0">
+            <div class="font-display text-[14.5px] truncate">Audioprothésiste H/F YVETOT (76)</div>
+            <div class="font-mono text-[12px] sc text-[color:var(--ink-faint)] mt-0.5">id 61454554</div>
+          </div>
+          <a href="#" onclick="event.stopPropagation()" class="font-mono sc text-[10px] text-[color:var(--ink-soft)] hover:text-[color:var(--accent)] tracking-widest shrink-0">Read more <span class="inline-block text-[1.4em] leading-none -translate-y-[2px]">↗</span></a>
+        </li>
+        <li class="flex items-center justify-between gap-4 py-2.5 border-b border-[color:var(--rule-soft)]">
+          <div class="min-w-0">
+            <div class="font-display text-[14.5px] truncate">Audioprothésiste H/F PONT L'ABBE (29)</div>
+            <div class="font-mono text-[12px] sc text-[color:var(--ink-faint)] mt-0.5">id 65884287</div>
+          </div>
+          <a href="#" onclick="event.stopPropagation()" class="font-mono sc text-[10px] text-[color:var(--ink-soft)] hover:text-[color:var(--accent)] tracking-widest shrink-0">Read more <span class="inline-block text-[1.4em] leading-none -translate-y-[2px]">↗</span></a>
+        </li>
+        <li class="flex items-center justify-between gap-4 py-2.5">
+          <div class="min-w-0">
+            <div class="font-display italic text-[13px] text-[color:var(--ink-muted)] truncate">+ 10 more in this cluster</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </article>
+
+  <p class="font-mono text-[10px] sc text-[color:var(--ink-faint)] mt-3">
+    Click either card &middot; the chevron flips, members appear inline. authorship beats analysis: we never claim equivalence.
+  </p>
+</section>
+
+<!-- ────────────────────────────────────────────────────────────
+     § 02b — CLUSTERCARD (pre-expanded, for first-look reviewers)
+     ──────────────────────────────────────────────────────────── -->
+<section class="relative z-10 max-w-[1100px] mx-auto px-6 pt-4 pb-14 rise" style="animation-delay:.14s">
+  <div class="flex items-baseline gap-4 mb-7">
+    <span class="font-mono text-[11px] sc text-[color:var(--ink-faint)] tnum">§ 02 b</span>
+    <h2 class="font-display text-[22px]">ClusterCard <span class="font-display italic text-[color:var(--ink-muted)] text-[18px]">— expanded</span></h2>
+    <div class="flex-1 border-t border-[color:var(--rule)]"></div>
+    <span class="font-mono text-[10px] sc text-[color:var(--ink-faint)]">members surfaced inline · click any apply</span>
+  </div>
+
+  <!-- This one starts expanded so reviewers see the inline-rows view immediately. Tap the card to collapse it again. -->
+  <article class="card-hover cluster-stack expanded bg-[color:var(--card)] border border-[color:var(--rule)] cursor-pointer select-none" onclick="toggleCluster(this, event)">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-3 border-b border-[color:var(--rule-soft)]">
+      <div class="flex items-baseline gap-3 min-w-0">
+        <span class="font-mono sc text-[12px] tracking-[0.14em] text-[color:var(--ink-soft)]">Sonova Group</span>
+        <span class="font-mono text-[10px] text-[color:var(--ink-faint)]">·</span>
+        <span class="font-mono sc text-[12px] text-[color:var(--ink-muted)]">France</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="font-mono sc text-[11.5px] text-[color:var(--ink-soft)] border border-[color:var(--rule)] px-1.5 py-0.5">Associate</span>
+        <span class="font-mono sc text-[11.5px] text-[color:var(--ink-soft)] border border-[color:var(--rule)] px-1.5 py-0.5">On‑site</span>
+        <span class="font-mono sc text-[11.5px] text-[color:var(--ink-soft)] border border-[color:var(--rule)] px-1.5 py-0.5">FR</span>
+      </div>
+    </div>
+    <div class="px-6 pt-5 pb-3">
+      <h3 class="font-display text-[25px] leading-[1.15] tracking-[-0.005em]">Audiologist EPINAL</h3>
+      <div class="mt-2 flex items-center flex-wrap gap-x-2 gap-y-1 text-[12px] text-[color:var(--ink-muted)]">
+        <span class="font-mono text-[11px]">id 55831034</span>
+        <span class="text-[color:var(--ink-faint)]">·</span>
+        <span>Healthcare <span class="text-[color:var(--ink-faint)]">›</span> Audiologist</span>
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-[color:var(--positive)] ml-1"></span>
+      </div>
+    </div>
+    <div class="px-6 py-3 mx-6 mb-4 border-y border-[color:var(--rule)] bg-[color:var(--paper)] flex items-center justify-between gap-4">
+      <div class="flex items-baseline gap-3 min-w-0">
+        <span class="font-mono tnum text-[15px] text-[color:var(--ink)]">+14</span>
+        <span class="font-display italic text-[14px] text-[color:var(--ink-soft)]">similar &mdash; across 15 French sites</span>
+      </div>
+      <button type="button" aria-label="collapse cluster" class="cluster-chev shrink-0 text-[color:var(--ink-muted)] hover:text-[color:var(--accent)] transition-colors" onclick="toggleCluster(this.closest('.cluster-stack'), event); event.stopPropagation();">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="cluster-members px-6">
+      <ul class="border-t border-[color:var(--rule-soft)] -mt-1 mb-4">
+        <li class="flex items-center justify-between gap-4 py-2.5 border-b border-[color:var(--rule-soft)]">
+          <div class="min-w-0">
+            <div class="font-display text-[14.5px] truncate">Audioprothésiste H/F CDI STRASBOURG (67)</div>
+            <div class="font-mono text-[12px] sc text-[color:var(--ink-faint)] mt-0.5">id 60375938</div>
+          </div>
+          <a href="#" onclick="event.stopPropagation()" class="font-mono sc text-[10px] text-[color:var(--ink-soft)] hover:text-[color:var(--accent)] tracking-widest shrink-0">Read more <span class="inline-block text-[1.4em] leading-none -translate-y-[2px]">↗</span></a>
+        </li>
+        <li class="flex items-center justify-between gap-4 py-2.5 border-b border-[color:var(--rule-soft)]">
+          <div class="min-w-0">
+            <div class="font-display text-[14.5px] truncate">Audioprothésiste CDD H/F PARIS 20</div>
+            <div class="font-mono text-[12px] sc text-[color:var(--ink-faint)] mt-0.5">id 61454551</div>
+          </div>
+          <a href="#" onclick="event.stopPropagation()" class="font-mono sc text-[10px] text-[color:var(--ink-soft)] hover:text-[color:var(--accent)] tracking-widest shrink-0">Read more <span class="inline-block text-[1.4em] leading-none -translate-y-[2px]">↗</span></a>
+        </li>
+        <li class="flex items-center justify-between gap-4 py-2.5 border-b border-[color:var(--rule-soft)]">
+          <div class="min-w-0">
+            <div class="font-display text-[14.5px] truncate">Audioprothésiste H/F YVETOT (76)</div>
+            <div class="font-mono text-[12px] sc text-[color:var(--ink-faint)] mt-0.5">id 61454554</div>
+          </div>
+          <a href="#" onclick="event.stopPropagation()" class="font-mono sc text-[10px] text-[color:var(--ink-soft)] hover:text-[color:var(--accent)] tracking-widest shrink-0">Read more <span class="inline-block text-[1.4em] leading-none -translate-y-[2px]">↗</span></a>
+        </li>
+        <li class="flex items-center justify-between gap-4 py-2.5 border-b border-[color:var(--rule-soft)]">
+          <div class="min-w-0">
+            <div class="font-display text-[14.5px] truncate">Audioprothésiste H/F MENDE (48)</div>
+            <div class="font-mono text-[12px] sc text-[color:var(--ink-faint)] mt-0.5">id 65112394</div>
+          </div>
+          <a href="#" onclick="event.stopPropagation()" class="font-mono sc text-[10px] text-[color:var(--ink-soft)] hover:text-[color:var(--accent)] tracking-widest shrink-0">Read more <span class="inline-block text-[1.4em] leading-none -translate-y-[2px]">↗</span></a>
+        </li>
+        <li class="flex items-center justify-between gap-4 py-2.5 border-b border-[color:var(--rule-soft)]">
+          <div class="min-w-0">
+            <div class="font-display text-[14.5px] truncate">Audioprothésiste H/F ST REMY DE PROVENCE (13)</div>
+            <div class="font-mono text-[12px] sc text-[color:var(--ink-faint)] mt-0.5">id 72864984</div>
+          </div>
+          <a href="#" onclick="event.stopPropagation()" class="font-mono sc text-[10px] text-[color:var(--ink-soft)] hover:text-[color:var(--accent)] tracking-widest shrink-0">Read more <span class="inline-block text-[1.4em] leading-none -translate-y-[2px]">↗</span></a>
+        </li>
+        <li class="flex items-center justify-between gap-4 py-2.5">
+          <div class="min-w-0">
+            <div class="font-display italic text-[13px] text-[color:var(--ink-muted)] truncate">+ 10 more in this cluster</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<!-- ────────────────────────────────────────────────────────────
+     § 03 — FILTERCHIP
+     ──────────────────────────────────────────────────────────── -->
+<section class="relative z-10 max-w-[1100px] mx-auto px-6 pt-12 pb-14 rise" style="animation-delay:.18s">
+  <div class="flex items-baseline gap-4 mb-7">
+    <span class="font-mono text-[11px] sc text-[color:var(--ink-faint)] tnum">§ 03</span>
+    <h2 class="font-display text-[22px]">FilterChip</h2>
+    <div class="flex-1 border-t border-[color:var(--rule)]"></div>
+    <span class="font-mono text-[10px] sc text-[color:var(--ink-faint)]">active filters row · ×‑removes from URL state</span>
+  </div>
+
+  <div class="bg-[color:var(--card)] border border-[color:var(--rule)] p-5">
+    <div class="font-mono sc text-[10px] text-[color:var(--ink-faint)] mb-3">Active filters &middot; 6</div>
+    <div class="flex flex-wrap gap-2">
+
+      <span class="chip inline-flex items-stretch border border-[color:var(--rule)] bg-[color:var(--card)] text-[12px]">
+        <span class="px-2.5 py-1 flex items-center gap-1.5">
+          <span class="font-mono sc text-[10px] text-[color:var(--ink-faint)] tracking-widest">Country</span>
+          <span class="text-[color:var(--ink)]">Germany</span>
+        </span>
+        <button type="button" aria-label="remove filter" class="chip-x px-2 py-1 border-l border-[color:var(--rule)] text-[color:var(--ink-muted)] font-mono">×</button>
+      </span>
+
+      <span class="chip inline-flex items-stretch border border-[color:var(--rule)] bg-[color:var(--card)] text-[12px]">
+        <span class="px-2.5 py-1 flex items-center gap-1.5">
+          <span class="font-mono sc text-[10px] text-[color:var(--ink-faint)] tracking-widest">Language</span>
+          <span class="text-[color:var(--ink)]">EN, DE</span>
+        </span>
+        <button type="button" aria-label="remove filter" class="chip-x px-2 py-1 border-l border-[color:var(--rule)] text-[color:var(--ink-muted)] font-mono">×</button>
+      </span>
+
+      <span class="chip inline-flex items-stretch border border-[color:var(--rule)] bg-[color:var(--card)] text-[12px]">
+        <span class="px-2.5 py-1 flex items-center gap-1.5">
+          <span class="font-mono sc text-[10px] text-[color:var(--ink-faint)] tracking-widest">Seniority</span>
+          <span class="text-[color:var(--ink)]">Senior, Mid‑Senior</span>
+        </span>
+        <button type="button" aria-label="remove filter" class="chip-x px-2 py-1 border-l border-[color:var(--rule)] text-[color:var(--ink-muted)] font-mono">×</button>
+      </span>
+
+      <span class="chip inline-flex items-stretch border border-[color:var(--rule)] bg-[color:var(--card)] text-[12px]">
+        <span class="px-2.5 py-1 flex items-center gap-1.5">
+          <span class="font-mono sc text-[10px] text-[color:var(--ink-faint)] tracking-widest">Years</span>
+          <span class="text-[color:var(--ink)] font-mono tnum">≤ 4</span>
+        </span>
+        <button type="button" aria-label="remove filter" class="chip-x px-2 py-1 border-l border-[color:var(--rule)] text-[color:var(--ink-muted)] font-mono">×</button>
+      </span>
+
+      <span class="chip inline-flex items-stretch border border-[color:var(--rule)] bg-[color:var(--card)] text-[12px]">
+        <span class="px-2.5 py-1 flex items-center gap-1.5">
+          <span class="font-mono sc text-[10px] text-[color:var(--ink-faint)] tracking-widest">Industry</span>
+          <span class="text-[color:var(--ink)]">E‑Commerce, Travel</span>
+        </span>
+        <button type="button" aria-label="remove filter" class="chip-x px-2 py-1 border-l border-[color:var(--rule)] text-[color:var(--ink-muted)] font-mono">×</button>
+      </span>
+
+      <span class="chip inline-flex items-stretch border border-[color:var(--rule)] bg-[color:var(--card)] text-[12px]">
+        <span class="px-2.5 py-1 flex items-center gap-1.5">
+          <span class="font-mono sc text-[10px] text-[color:var(--ink-faint)] tracking-widest">Salary</span>
+          <span class="text-[color:var(--ink)] font-mono tnum">€60k+</span>
+        </span>
+        <button type="button" aria-label="remove filter" class="chip-x px-2 py-1 border-l border-[color:var(--rule)] text-[color:var(--ink-muted)] font-mono">×</button>
+      </span>
+
+      <button type="button" class="text-[11px] font-mono sc tracking-widest text-[color:var(--ink-muted)] hover:text-[color:var(--accent)] underline underline-offset-4 decoration-[color:var(--rule)] ml-1">
+        Clear all
+      </button>
+    </div>
+  </div>
+
+  <p class="font-mono text-[10px] sc text-[color:var(--ink-faint)] mt-3">
+    hover any chip · the × highlights in oxblood. clicking × removes one axis from the URL state.
+  </p>
+</section>
+
+<!-- ────────────────────────────────────────────────────────────
+     § 04 — BADGE (T19 evidence)
+     ──────────────────────────────────────────────────────────── -->
+<section class="relative z-10 max-w-[1100px] mx-auto px-6 pt-12 pb-14 rise" style="animation-delay:.22s">
+  <div class="flex items-baseline gap-4 mb-7">
+    <span class="font-mono text-[11px] sc text-[color:var(--ink-faint)] tnum">§ 04</span>
+    <h2 class="font-display text-[22px]">Badge <span class="font-display italic text-[color:var(--ink-muted)] text-[18px]">— T19 evidence</span></h2>
+    <div class="flex-1 border-t border-[color:var(--rule)]"></div>
+    <span class="font-mono text-[10px] sc text-[color:var(--ink-faint)]">renders only when data is non‑null · decision C</span>
+  </div>
+
+  <div class="bg-[color:var(--card)] border border-[color:var(--rule)] p-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
+
+      <!-- positive · sponsorship -->
+      <div>
+        <div class="font-mono sc text-[10px] text-[color:var(--ink-faint)] mb-2">sponsorship · sponsoring_stated</div>
+        <span class="inline-flex items-center gap-1.5 text-[11px] text-[color:var(--positive)] bg-[color:var(--positive-tint)] border border-[color:var(--positive)] border-opacity-30 px-2 py-0.5">
+          <span class="font-mono text-[10px]">✓</span>
+          <span class="sc tracking-wider">Mentions visa sponsorship</span>
+        </span>
+        <p class="font-display italic text-[12.5px] text-[color:var(--ink-muted)] mt-2 max-w-[60ch]">
+          "✓ Mentions" — the JD said something; we surface that it said it. Whether it actually applies
+          to this specific candidate is theirs to judge.
+        </p>
+      </div>
+
+      <!-- positive · relocation -->
+      <div>
+        <div class="font-mono sc text-[10px] text-[color:var(--ink-faint)] mb-2">relocation · provided</div>
+        <span class="inline-flex items-center gap-1.5 text-[11px] text-[color:var(--positive)] bg-[color:var(--positive-tint)] border border-[color:var(--positive)] border-opacity-30 px-2 py-0.5">
+          <span class="font-mono text-[10px]">✓</span>
+          <span class="sc tracking-wider">Mentions relocation package</span>
+        </span>
+        <p class="font-display italic text-[12.5px] text-[color:var(--ink-muted)] mt-2 max-w-[60ch]">
+          Same family as sponsorship. Phase 9 emits two axes; the badge component
+          renders one chip per non‑null axis.
+        </p>
+      </div>
+
+      <!-- ambiguous -->
+      <div>
+        <div class="font-mono sc text-[10px] text-[color:var(--ink-faint)] mb-2">sponsorship · genuinely_ambiguous</div>
+        <span class="inline-flex items-center gap-1.5 text-[11px] text-[color:var(--warning)] bg-[color:var(--warning-tint)] border border-[color:var(--warning)] border-opacity-30 px-2 py-0.5">
+          <span class="font-mono text-[10px] italic">?</span>
+          <span class="sc tracking-wider">Sponsorship language unclear</span>
+        </span>
+        <p class="font-display italic text-[12.5px] text-[color:var(--ink-muted)] mt-2 max-w-[60ch]">
+          For records the Phase 9 extractor classifies as ambiguous (e.g. Bosch DE Pflichtpraktikum
+          "ggf. eine Arbeitserlaubnis"). The candidate must read the JD themselves.
+        </p>
+      </div>
+
+      <!-- negative -->
+      <div>
+        <div class="font-mono sc text-[10px] text-[color:var(--ink-faint)] mb-2">sponsorship · no_sponsorship_stated</div>
+        <span class="inline-flex items-center gap-1.5 text-[11px] text-[color:var(--accent)] bg-[color:var(--accent-tint)] border border-[color:var(--accent)] border-opacity-30 px-2 py-0.5">
+          <span class="font-mono text-[10px]">✗</span>
+          <span class="sc tracking-wider">No sponsorship mentioned</span>
+        </span>
+        <p class="font-display italic text-[12.5px] text-[color:var(--ink-muted)] mt-2 max-w-[60ch]">
+          UK Skilled‑Worker template — Bosch UK, HelloFresh UK. The JD explicitly says
+          "unable to sponsor". Useful negative signal, surfaced honestly.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <p class="font-mono text-[10px] sc text-[color:var(--ink-faint)] mt-3">
+    soft‑evidence doctrine · ✓ positive · ? ambiguous · ✗ explicit‑negative. all four lean understated.
+  </p>
+</section>
+
+<!-- ────────────────────────────────────────────────────────────
+     § 05 — STATE PRIMITIVES
+     ──────────────────────────────────────────────────────────── -->
+<section class="relative z-10 max-w-[1100px] mx-auto px-6 pt-12 pb-20 rise" style="animation-delay:.26s">
+  <div class="flex items-baseline gap-4 mb-7">
+    <span class="font-mono text-[11px] sc text-[color:var(--ink-faint)] tnum">§ 05</span>
+    <h2 class="font-display text-[22px]">State primitives</h2>
+    <div class="flex-1 border-t border-[color:var(--rule)]"></div>
+    <span class="font-mono text-[10px] sc text-[color:var(--ink-faint)]">loading · empty · error</span>
+  </div>
+
+  <!-- Loading -->
+  <div class="mb-10">
+    <div class="font-mono sc text-[10px] text-[color:var(--ink-faint)] mb-3">LoadingState</div>
+    <div class="space-y-4">
+      <div class="bg-[color:var(--card)] border border-[color:var(--rule)] p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="shimmer h-3 w-32"></div>
+          <div class="flex gap-1.5">
+            <div class="shimmer h-4 w-12"></div>
+            <div class="shimmer h-4 w-14"></div>
+            <div class="shimmer h-4 w-9"></div>
+          </div>
+        </div>
+        <div class="shimmer h-6 w-2/3 mb-2"></div>
+        <div class="shimmer h-3 w-1/3 mb-4"></div>
+        <div class="shimmer h-3 w-full mb-1.5"></div>
+        <div class="shimmer h-3 w-5/6 mb-1.5"></div>
+        <div class="shimmer h-3 w-3/4"></div>
+      </div>
+      <div class="bg-[color:var(--card)] border border-[color:var(--rule)] p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="shimmer h-3 w-40"></div>
+          <div class="flex gap-1.5">
+            <div class="shimmer h-4 w-12"></div>
+            <div class="shimmer h-4 w-14"></div>
+          </div>
+        </div>
+        <div class="shimmer h-6 w-3/4 mb-2"></div>
+        <div class="shimmer h-3 w-2/5 mb-4"></div>
+        <div class="shimmer h-3 w-full mb-1.5"></div>
+        <div class="shimmer h-3 w-4/5"></div>
+      </div>
+      <div class="bg-[color:var(--card)] border border-[color:var(--rule)] p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="shimmer h-3 w-28"></div>
+          <div class="flex gap-1.5">
+            <div class="shimmer h-4 w-12"></div>
+            <div class="shimmer h-4 w-14"></div>
+            <div class="shimmer h-4 w-9"></div>
+          </div>
+        </div>
+        <div class="shimmer h-6 w-1/2 mb-2"></div>
+        <div class="shimmer h-3 w-2/5 mb-4"></div>
+        <div class="shimmer h-3 w-full mb-1.5"></div>
+        <div class="shimmer h-3 w-2/3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty -->
+  <div class="mb-10">
+    <div class="font-mono sc text-[10px] text-[color:var(--ink-faint)] mb-3">EmptyState <span class="text-[color:var(--ink-faint)]">· with counterfactual hint slot</span></div>
+    <div class="bg-[color:var(--card)] border border-[color:var(--rule)] px-8 py-14 text-center">
+      <div class="font-display text-[28px] tracking-tight">No results match your filters.</div>
+      <p class="font-display italic text-[14.5px] text-[color:var(--ink-muted)] mt-3 max-w-[52ch] mx-auto">
+        Filters compose narrowly. Try lifting one to widen the field, or look at the
+        counterfactual hint below.
+      </p>
+
+      <!-- counterfactual hint slot — FE-6 wraps this with HintsEngine output -->
+      <div class="mt-7 inline-block border-l-2 border-[color:var(--accent)] pl-4 py-1 text-left">
+        <div class="font-mono sc text-[11px] text-[color:var(--ink-faint)] tracking-widest mb-0.5">Counterfactual hint</div>
+        <div class="font-display text-[14.5px] text-[color:var(--ink)]">
+          Removing <span class="italic">French</span> would unlock
+          <span class="font-mono tnum">1,233</span> jobs in Belgium.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div>
+    <div class="font-mono sc text-[10px] text-[color:var(--ink-faint)] mb-3">ErrorState</div>
+    <div class="bg-[color:var(--card)] border border-[color:var(--rule)] px-8 py-10 text-center">
+      <div class="font-mono sc text-[10px] text-[color:var(--accent)] tracking-widest mb-3">Error · request failed</div>
+      <div class="font-display text-[22px] tracking-tight">Couldn't load results.</div>
+      <p class="font-display italic text-[14px] text-[color:var(--ink-muted)] mt-2 max-w-[44ch] mx-auto">
+        The search service didn't return in time. Refresh to try again — the snapshot is local; this is usually transient.
+      </p>
+      <button type="button" class="stamp inline-flex items-center gap-2 px-5 py-2 sc text-[13px] font-medium mt-5">
+        Retry<span class="font-mono">↻</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────────────────────────
+     COLOPHON
+     ──────────────────────────────────────────────────────────── -->
+<footer class="relative z-10 max-w-[1100px] mx-auto px-6 pt-6 pb-14">
+  <div class="border-t border-[color:var(--ink)] pt-4 flex flex-wrap items-baseline justify-between gap-4">
+    <div class="font-mono sc text-[10px] text-[color:var(--ink-muted)]">end of edition · &thinsp;FE‑4 atelier</div>
+    <div class="font-mono text-[10px] text-[color:var(--ink-faint)]">imaginejobs · 2026‑05 · static demo · Tailwind CDN · Newsreader · Geist · Geist Mono</div>
+  </div>
+</footer>
+
+<script>
+  // Click anywhere on a .cluster-stack to toggle .expanded — except interactive children
+  // (the inner chevron button and any <a> link inside member rows propagate-stop themselves).
+  function toggleCluster(el, ev) {
+    if (!el) return;
+    // ignore clicks that originated on an explicit no-toggle element (anchors stop propagation already)
+    if (ev && ev.target && ev.target.closest('a, button[aria-label="expand cluster"], button[aria-label="collapse cluster"]')) {
+      // chevron buttons re-enter via their own onclick; anchors do nothing
+      // but ev.stopPropagation in those handlers should have prevented this from firing.
+    }
+    el.classList.toggle('expanded');
+    const btn = el.querySelector('button[aria-label]');
+    if (btn) {
+      btn.setAttribute('aria-label', el.classList.contains('expanded') ? 'collapse cluster' : 'expand cluster');
+    }
+  }
+</script>
+</body>
+</html>

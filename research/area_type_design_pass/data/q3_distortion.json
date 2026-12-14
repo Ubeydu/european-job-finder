@@ -1,0 +1,698 @@
+{
+  "samples_by_area_type": {
+    "country": [
+      {
+        "name": "Taiwan",
+        "point": [
+          23.69781,
+          120.960515
+        ],
+        "first_record_id": 69466761
+      },
+      {
+        "name": "Belgium",
+        "point": [
+          50.503887,
+          4.469936
+        ],
+        "first_record_id": 76272621
+      },
+      {
+        "name": "Hungary",
+        "point": [
+          47.162494,
+          19.503304
+        ],
+        "first_record_id": 76290144
+      },
+      {
+        "name": "Switzerland",
+        "point": [
+          46.818188,
+          8.227512
+        ],
+        "first_record_id": 75946555
+      },
+      {
+        "name": "Czechia",
+        "point": [
+          49.81749199999999,
+          15.472962
+        ],
+        "first_record_id": 76086503
+      }
+    ],
+    "administrative_area_level_1": [
+      {
+        "name": "South Holland, Netherlands",
+        "point": [
+          52.0207975,
+          4.493783599999999
+        ],
+        "first_record_id": 75390488
+      },
+      {
+        "name": "Dolj County, Romania",
+        "point": [
+          44.1623022,
+          23.6325054
+        ],
+        "first_record_id": 76029326
+      },
+      {
+        "name": "Limburg, Netherlands",
+        "point": [
+          51.4427238,
+          6.0608726
+        ],
+        "first_record_id": 76174270
+      },
+      {
+        "name": "South Dakota, USA",
+        "point": [
+          43.9695148,
+          -99.9018131
+        ],
+        "first_record_id": 71244160
+      },
+      {
+        "name": "Greater Poland Voivodeship, Poland",
+        "point": [
+          52.279986,
+          17.3522939
+        ],
+        "first_record_id": 76192129
+      }
+    ],
+    "administrative_area_level_2": [
+      {
+        "name": "Fife, UK",
+        "point": [
+          56.2082078,
+          -3.1495175
+        ],
+        "first_record_id": 71372334
+      },
+      {
+        "name": "Finistere, France",
+        "point": [
+          48.2520249,
+          -3.9300525
+        ],
+        "first_record_id": 74765592
+      },
+      {
+        "name": "Eure-et-Loir, France",
+        "point": [
+          48.5525242,
+          1.1989814
+        ],
+        "first_record_id": 76282127
+      },
+      {
+        "name": "Asturias, Spain",
+        "point": [
+          43.3619457,
+          -5.849292600000001
+        ],
+        "first_record_id": 76289605
+      },
+      {
+        "name": "Langedijk, Netherlands",
+        "point": [
+          52.6867108,
+          4.7838987
+        ],
+        "first_record_id": 75710980
+      }
+    ],
+    "neighborhood": [
+      {
+        "name": "Trollåsen, Nordre Follo, Norway",
+        "point": [
+          59.821221,
+          10.777945
+        ],
+        "first_record_id": 75671145
+      },
+      {
+        "name": "Montfavet Avignon, France",
+        "point": [
+          43.9280365,
+          4.8869871
+        ],
+        "first_record_id": 61024283
+      },
+      {
+        "name": "Hanwell, London, UK",
+        "point": [
+          51.5066369,
+          -0.3383229
+        ],
+        "first_record_id": 70895863
+      },
+      {
+        "name": "Marienfelde Röbel/Müritz, Germany",
+        "point": [
+          53.406069,
+          12.617474
+        ],
+        "first_record_id": 70172235
+      },
+      {
+        "name": "Attiki, Athens 104 45, Greece",
+        "point": [
+          37.9982945,
+          23.7215764
+        ],
+        "first_record_id": 76195696
+      }
+    ],
+    "global": [
+      {
+        "name": "Remote",
+        "point": null,
+        "first_record_id": 76169774
+      },
+      {
+        "name": "Multiple locations",
+        "point": null,
+        "first_record_id": 74524013
+      }
+    ],
+    "sublocality_level_1": [
+      {
+        "name": "West Thurrock, Grays, UK",
+        "point": [
+          51.48708240000001,
+          0.2805913
+        ],
+        "first_record_id": 74524727
+      },
+      {
+        "name": "Willershausen Kalefeld, Germany",
+        "point": [
+          51.7809417,
+          10.1082231
+        ],
+        "first_record_id": 71372327
+      },
+      {
+        "name": "Bergedorf, Hamburg, Germany",
+        "point": [
+          53.48598399999999,
+          10.2162551
+        ],
+        "first_record_id": 59440111
+      },
+      {
+        "name": "Ahrweiler Bad Neuenahr-Ahrweiler, Germany",
+        "point": [
+          50.5417777,
+          7.102890999999999
+        ],
+        "first_record_id": 74520412
+      },
+      {
+        "name": "Stuttgart-West, Stuttgart, Germany",
+        "point": [
+          48.7670839,
+          9.1087963
+        ],
+        "first_record_id": 76148774
+      }
+    ],
+    "administrative_area_level_3": [
+      {
+        "name": "Schwarzwald-Baar, Germany",
+        "point": [
+          48.0517277,
+          8.401767
+        ],
+        "first_record_id": 75678275
+      },
+      {
+        "name": "Aurich, Germany",
+        "point": [
+          53.472539,
+          7.4833137
+        ],
+        "first_record_id": 68068819
+      },
+      {
+        "name": "Rendsburg-Eckernförde, Germany",
+        "point": [
+          54.2952752,
+          9.846644399999999
+        ],
+        "first_record_id": 72862391
+      },
+      {
+        "name": "Altenkirchen, Germany",
+        "point": [
+          50.7895185,
+          7.858408099999998
+        ],
+        "first_record_id": 74519015
+      },
+      {
+        "name": "Starnberg, Germany",
+        "point": [
+          48.0467766,
+          11.249517
+        ],
+        "first_record_id": 75678286
+      }
+    ],
+    "postal_town": [
+      {
+        "name": "Tillicoultry, UK",
+        "point": [
+          56.1637674,
+          -3.7417645
+        ],
+        "first_record_id": 75669848
+      },
+      {
+        "name": "Oakham, UK",
+        "point": [
+          52.65772639999999,
+          -0.7387556
+        ],
+        "first_record_id": 74519281
+      },
+      {
+        "name": "Wotton-under-Edge, UK",
+        "point": [
+          51.6273212,
+          -2.4013319
+        ],
+        "first_record_id": 76148487
+      },
+      {
+        "name": "dublin 2, ireland",
+        "point": [
+          53.3398938,
+          -6.2542734
+        ],
+        "first_record_id": 74211941
+      },
+      {
+        "name": "Newton Abbot, UK",
+        "point": [
+          50.5784284,
+          -3.725711399999999
+        ],
+        "first_record_id": 67997217
+      }
+    ],
+    "sublocality_level_2": [
+      {
+        "name": "Alt-Hohenschönhausen, Berlin, Germany",
+        "point": [
+          52.5485593,
+          13.5084938
+        ],
+        "first_record_id": 75804543
+      },
+      {
+        "name": "Tempelhof, Berlin, Germany",
+        "point": [
+          52.4694927,
+          13.3855997
+        ],
+        "first_record_id": 74527288
+      },
+      {
+        "name": "Billstedt, Hamburg, Germany",
+        "point": [
+          53.5388029,
+          10.1272882
+        ],
+        "first_record_id": 73631612
+      },
+      {
+        "name": "Hausen, 70 Weilimdorf, Germany",
+        "point": [
+          48.8156344,
+          9.087594700000002
+        ],
+        "first_record_id": 74517317
+      },
+      {
+        "name": "Hamburg-Neustadt, Hamburg, Germany",
+        "point": [
+          53.5511202,
+          9.981119999999999
+        ],
+        "first_record_id": 74766873
+      }
+    ],
+    "political": [
+      {
+        "name": "Leinster, Ireland",
+        "point": [
+          53.3271538,
+          -7.514084100000001
+        ],
+        "first_record_id": 74924203
+      },
+      {
+        "name": "Atlantic Canada, Canada",
+        "point": [
+          43.37822,
+          -64.9405185
+        ],
+        "first_record_id": 72310205
+      },
+      {
+        "name": "Middle East",
+        "point": [
+          29.2985278,
+          42.5509603
+        ],
+        "first_record_id": 74007571
+      },
+      {
+        "name": "4221 Steyregg, Austria",
+        "point": [
+          48.2835239,
+          14.3713292
+        ],
+        "first_record_id": 70538008
+      },
+      {
+        "name": "Newtownabbey, UK",
+        "point": [
+          54.6792422,
+          -5.9591102
+        ],
+        "first_record_id": 74522573
+      }
+    ],
+    "continent": [
+      {
+        "name": "Europe",
+        "point": [
+          54.5259614,
+          15.2551187
+        ],
+        "first_record_id": 74765944
+      },
+      {
+        "name": "Africa",
+        "point": [
+          -8.783195,
+          34.50852299999999
+        ],
+        "first_record_id": 74007571
+      },
+      {
+        "name": "Australia",
+        "point": [
+          24.4041807,
+          132.5509603
+        ],
+        "first_record_id": 63381309
+      }
+    ]
+  },
+  "country_distortion": [
+    {
+      "country_name": "Germany",
+      "country_point": [
+        51.165691,
+        10.451526
+      ],
+      "distance_to_cities": [
+        {
+          "city": "Berlin",
+          "city_point": [
+            52.520008,
+            13.404954
+          ],
+          "distance_km": 252.6
+        },
+        {
+          "city": "Munich",
+          "city_point": [
+            48.137154,
+            11.576124
+          ],
+          "distance_km": 346.3
+        },
+        {
+          "city": "Hamburg",
+          "city_point": [
+            53.551086,
+            9.993682
+          ],
+          "distance_km": 267.1
+        },
+        {
+          "city": "Frankfurt",
+          "city_point": [
+            50.110924,
+            8.682127
+          ],
+          "distance_km": 171.2
+        }
+      ]
+    },
+    {
+      "country_name": "France",
+      "country_point": [
+        46.227638,
+        2.213749
+      ],
+      "distance_to_cities": [
+        {
+          "city": "Paris",
+          "city_point": [
+            48.856613,
+            2.352222
+          ],
+          "distance_km": 292.5
+        },
+        {
+          "city": "Lyon",
+          "city_point": [
+            45.764043,
+            4.835659
+          ],
+          "distance_km": 209.0
+        },
+        {
+          "city": "Marseille",
+          "city_point": [
+            43.296482,
+            5.36978
+          ],
+          "distance_km": 410.2
+        }
+      ]
+    },
+    {
+      "country_name": "Spain",
+      "country_point": [
+        40.46366700000001,
+        -3.74922
+      ],
+      "distance_to_cities": [
+        {
+          "city": "Madrid",
+          "city_point": [
+            40.416775,
+            -3.70379
+          ],
+          "distance_km": 6.5
+        },
+        {
+          "city": "Barcelona",
+          "city_point": [
+            41.385064,
+            2.173404
+          ],
+          "distance_km": 507.9
+        }
+      ]
+    },
+    {
+      "country_name": "Italy",
+      "country_point": [
+        41.87194,
+        12.56738
+      ],
+      "distance_to_cities": [
+        {
+          "city": "Rome",
+          "city_point": [
+            41.902782,
+            12.496366
+          ],
+          "distance_km": 6.8
+        },
+        {
+          "city": "Milan",
+          "city_point": [
+            45.464203,
+            9.189982
+          ],
+          "distance_km": 483.0
+        }
+      ]
+    },
+    {
+      "country_name": "United Kingdom",
+      "country_point": [
+        55.378051,
+        -3.435973
+      ],
+      "distance_to_cities": [
+        {
+          "city": "London",
+          "city_point": [
+            51.507351,
+            -0.127758
+          ],
+          "distance_km": 482.8
+        }
+      ]
+    },
+    {
+      "country_name": "Sweden",
+      "country_point": [
+        60.12816100000001,
+        18.643501
+      ],
+      "distance_to_cities": [
+        {
+          "city": "Stockholm",
+          "city_point": [
+            59.329323,
+            18.068581
+          ],
+          "distance_km": 94.5
+        }
+      ]
+    },
+    {
+      "country_name": "Finland",
+      "country_point": [
+        61.92410999999999,
+        25.748151
+      ],
+      "distance_to_cities": [
+        {
+          "city": "Helsinki",
+          "city_point": [
+            60.169857,
+            24.938379
+          ],
+          "distance_km": 199.9
+        }
+      ]
+    }
+  ],
+  "continent_distortion": [
+    {
+      "area_type": "continent",
+      "name": "Europe",
+      "point": [
+        54.5259614,
+        15.2551187
+      ],
+      "min_distance_km": 254.4,
+      "max_distance_km": 2105.9,
+      "median_distance_km": 1087.5,
+      "examples": [
+        {
+          "city": "Berlin",
+          "distance_km": 254.4
+        },
+        {
+          "city": "Hamburg",
+          "distance_km": 360.2
+        },
+        {
+          "city": "Stockholm",
+          "distance_km": 560.6
+        },
+        {
+          "city": "Barcelona",
+          "distance_km": 1749.9
+        },
+        {
+          "city": "Madrid",
+          "distance_km": 2105.9
+        }
+      ]
+    },
+    {
+      "area_type": "continent",
+      "name": "Africa",
+      "point": [
+        -8.783195,
+        34.50852299999999
+      ],
+      "min_distance_km": 6066.0,
+      "max_distance_km": 7714.7,
+      "median_distance_km": 7010.1,
+      "examples": [
+        {
+          "city": "Rome",
+          "distance_km": 6066.0
+        },
+        {
+          "city": "Barcelona",
+          "distance_km": 6482.0
+        },
+        {
+          "city": "Marseille",
+          "distance_km": 6497.2
+        },
+        {
+          "city": "Helsinki",
+          "distance_km": 7713.9
+        },
+        {
+          "city": "Stockholm",
+          "distance_km": 7714.7
+        }
+      ]
+    },
+    {
+      "area_type": "continent",
+      "name": "Australia",
+      "point": [
+        24.4041807,
+        132.5509603
+      ],
+      "min_distance_km": 8585.5,
+      "max_distance_km": 11505.7,
+      "median_distance_km": 10395.4,
+      "examples": [
+        {
+          "city": "Helsinki",
+          "distance_km": 8585.5
+        },
+        {
+          "city": "Stockholm",
+          "distance_km": 8965.3
+        },
+        {
+          "city": "Berlin",
+          "distance_km": 9637.8
+        },
+        {
+          "city": "Barcelona",
+          "distance_km": 11092.5
+        },
+        {
+          "city": "Madrid",
+          "distance_km": 11505.7
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "_note": "data-fields.md `industryTags` row describes per-job entries as `{id, name, description, ...}` dicts. In our crawl, every industryTags entry across the full corpus carries ONLY `description`. There is no `name` field to compare against, so this mapping is empty. The negative finding is captured in §4.2 of the report.",
+  "mapping": {}
+}

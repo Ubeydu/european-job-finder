@@ -1,0 +1,37 @@
+# Phase 0 language-detection winner. Compared head-to-head with lingua-language-detector
+# (pipeline/lang_detect_compare.py) and stress-tested on edge cases
+# (pipeline/lang_detect_challenging.py). Picked langdetect because:
+#   - matches lingua on top-prediction accuracy (10/10 monolingual + bilingual)
+#   - 4-8x faster (full-corpus run ~6 min vs ~23 min)
+#   - detect_langs() returns proportional probabilities for mixed-language docs
+#     (ATR: en:0.286, fr:0.714) — exactly the multi-language signal §1 needs
+#   - 5 MB pure Python vs lingua's 172 MB
+# See docs/investigation/lang_detect_comparison.md and lang_detect_challenging.md.
+langdetect
+
+# Phase 2 v2 calibration — used by years_phase2_borderline_v2.py to translate
+# non-EN job descriptions to English so the human-in-the-loop labeller can
+# judge cases in languages they don't read. MyMemory backend (free, no key).
+# Translations are non-authoritative and labelled as such in the generated
+# markdown. See docs/investigation/years_phase2_borderline_v2.md.
+deep-translator
+
+# Phase 3a — multilingual sentence embeddings for title clustering. Two models
+# bake-off in role_phase3_bakeoff.py: paraphrase-multilingual-MiniLM-L12-v2
+# (~470 MB, fast) and BAAI/bge-m3 (~2.3 GB, SOTA multilingual). Pulls torch as
+# a transitive dep. See docs/investigation/role_phase3_bakeoff.md for the pick.
+sentence-transformers
+
+# Phase 3a clustering (k-means + silhouette + ARI) and Phase 3c heuristic
+# layer's vectorizers / metrics.
+scikit-learn
+
+# Phase 5 — MinHash + LSH for near-duplicate detection on the residue
+# (records not caught by Strategy 1 exact-hash). Pure-python wheel.
+datasketch
+
+# Phase 9 — Ollama Cloud client for the LLM fallback layer (issue #57). The
+# same library speaks both local Ollama (port 11434) and Ollama Cloud
+# (https://ollama.com); we use cloud + OLLAMA_API_KEY for the larger models
+# (per phase9_recon.md §7 and the bake-off in #57 increment 3).
+ollama

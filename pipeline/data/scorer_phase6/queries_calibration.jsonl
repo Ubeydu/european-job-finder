@@ -1,0 +1,40 @@
+{"id": "stratumA_q01", "stratum": "A", "query": "Specialist Product Engineering (f/m/div)", "_source_listing_id": 77206525}
+{"id": "stratumA_q02", "stratum": "A", "query": "Expert Finance RTR Process Performance (all genders)", "_source_listing_id": 74063838}
+{"id": "stratumA_q03", "stratum": "A", "query": "UI/UX Designer - Digital Products & Services (f/m/div.)", "_source_listing_id": 77298345}
+{"id": "stratumA_q04", "stratum": "A", "query": "IT Strategy Consultant", "_source_listing_id": 77511440}
+{"id": "stratumA_q05", "stratum": "A", "query": "Junior Financial Compliance Associate - English", "_source_listing_id": 77707833}
+{"id": "stratumB_q01", "stratum": "B", "query": "Electrical Engineer for", "_source_listing_id": 76925893, "_source_title": "Electrical Engineer for Facility Management"}
+{"id": "stratumB_q02", "stratum": "B", "query": "Assistance Agent", "_source_listing_id": 77553364, "_source_title": "RSA Assistance Agent"}
+{"id": "stratumB_q03", "stratum": "B", "query": "Legal Counsel", "_source_listing_id": 77331921, "_source_title": "Legal Counsel"}
+{"id": "stratumB_q04", "stratum": "B", "query": "Maintenance Planner", "_source_listing_id": 77929179, "_source_title": "Maintenance Planner"}
+{"id": "stratumB_q05", "stratum": "B", "query": "Connect Station Manager", "_source_listing_id": 77177601, "_source_title": "EurAsia Connect Station Manager"}
+{"id": "stratumC_q01", "stratum": "C", "query": "java"}
+{"id": "stratumC_q02", "stratum": "C", "query": "sap"}
+{"id": "stratumC_q03", "stratum": "C", "query": "python"}
+{"id": "stratumC_q04", "stratum": "C", "query": "react"}
+{"id": "stratumC_q05", "stratum": "C", "query": "aws"}
+{"id": "stratumD_q01", "stratum": "D", "query": "Sales Manager"}
+{"id": "stratumD_q02", "stratum": "D", "query": "Marketing Specialist"}
+{"id": "stratumD_q03", "stratum": "D", "query": "Project Manager"}
+{"id": "stratumD_q04", "stratum": "D", "query": "Operations Manager"}
+{"id": "stratumD_q05", "stratum": "D", "query": "Software Engineer"}
+{"id": "stratumE_q01", "stratum": "E", "query": "Sales Manager", "countries": ["Germany"]}
+{"id": "stratumE_q02", "stratum": "E", "query": "react", "countries": ["Spain"]}
+{"id": "stratumE_q03", "stratum": "E", "query": "Backend Engineer", "countries": ["France"]}
+{"id": "stratumE_q04", "stratum": "E", "query": "python", "countries": ["Netherlands"]}
+{"id": "stratumE_q05", "stratum": "E", "query": "sap", "countries": ["United Kingdom"]}
+{"id": "stratumF_q01", "stratum": "F", "query": "manager", "roles_top_level": [4]}
+{"id": "stratumF_q02", "stratum": "F", "query": "python", "roles_top_level": [1]}
+{"id": "stratumF_q03", "stratum": "F", "query": "controller", "roles_top_level": [19]}
+{"id": "stratumF_q04", "stratum": "F", "query": "Backend Engineer", "roles_top_level": [1]}
+{"id": "stratumF_q05", "stratum": "F", "query": "specialist", "roles_top_level": [6]}
+{"id": "stratumG_q01", "stratum": "G", "query": "sap", "languages": ["en"]}
+{"id": "stratumG_q02", "stratum": "G", "query": "python", "languages": ["en", "de"]}
+{"id": "stratumG_q03", "stratum": "G", "query": "Sales Manager", "languages": ["en", "fr"]}
+{"id": "stratumG_q04", "stratum": "G", "query": "Backend Engineer", "languages": ["en", "es"]}
+{"id": "stratumG_q05", "stratum": "G", "query": "react", "languages": ["en", "de", "fr"]}
+{"id": "stratumH_q01", "stratum": "H", "countries": ["Germany"]}
+{"id": "stratumH_q02", "stratum": "H", "countries": ["Spain"], "roles_top_level": [1]}
+{"id": "stratumH_q03", "stratum": "H", "seniority": ["mid_senior"], "work_mode_buckets": ["remote"]}
+{"id": "stratumH_q04", "stratum": "H", "countries": ["France"], "languages": ["en", "fr"]}
+{"id": "stratumH_q05", "stratum": "H", "countries": ["Germany"], "seniority": ["senior"], "languages": ["en", "de"]}
