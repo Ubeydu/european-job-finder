@@ -2,30 +2,51 @@
 
 European Job Finder is a personal job search tool built on a snapshot of a public job board that runs on the Getro platform. It narrows roughly 47,000 listings to the 32 countries of the EU, the EEA, Switzerland and the UK. It then reads every description and pulls out what the board's own filters can't see: which languages a job requires, how many years of experience it asks for, the tech stack, the role, near-duplicate postings, and whether it mentions visa sponsorship or relocation.
 
-The full story of how it was built is in the write-up: https://ubeyd.dev/the-job-finder-that-reads-every-listing
+The full story is in the write-up: https://ubeyd.dev/the-job-finder-that-reads-every-listing
 
-## How it is put together
+## Working with an undocumented API
+
+The board publishes no API documentation. I found its search endpoint by watching the browser's network requests, then confirmed each behaviour with `curl` before building on it:
+
+- The endpoint returns HTTP 406 unless the request sends `Accept: application/json`.
+- It caps `hitsPerPage` at 20 without any error, whatever value you send.
+- Pages start at 0. An early crawler started at 1 and silently missed the 20 newest jobs on every run until I traced it.
+- An unknown filter key is ignored rather than rejected, so a typo returns the full unfiltered count. I check every new filter against a baseline count before trusting it.
+
+The crawlers in `research/` retry with backoff and resume where they stopped. The full crawl fetched about 22,500 job pages across several sessions with no lost records. Sections 2 and 2.5 of `docs/findings.md` record the API's behaviour in full.
+
+## The pipeline: heuristics first, local models for the rest
+
+Each signal uses deterministic heuristics for the clear cases and a local open-weight model, run through Ollama, for the ambiguous remainder. Language requirements come from `langdetect` plus a keyword pass covering 21 languages. Years of experience come from a regex extractor with vocabulary for 11 languages. The tech stack comes from a curated vocabulary with guards against common-word false positives. Roles come from title keywords first, with a local model for the titles the keywords miss. Duplicates are found with content hashing plus MinHash. Sponsorship, relocation and residency requirements come from a keyword layer with a local Gemma 4 12B fallback.
+
+## Measuring a model before trusting it
+
+Every model-backed signal is scored against hand-labelled examples kept apart from the ones used for tuning. The separation matters: one prompt scored 43% on the examples it was tuned on and 26% on fresh ones, and only the second number described real use.
+
+- A local Gemma 4 12B replaced a cloud model for the sponsorship and relocation signals. On a 231-case held-out set it matched the cloud model's recall (100% on all three axes) and disagreed with the labels once, against the cloud model's five.
+- A newer MLX build of the same model gave identical answers but ran 3.6 times slower on my machine, so I kept the existing build.
+- I treat a wrong answer as a bug with a cause, not a one-off. When the tech-stack extractor read cooks as users of the Chef tool and the verb "react" as React, I fixed each failure pattern at its source, which removed 366 false tags across nine terms.
+
+The reports behind these numbers are in `docs/investigation/`.
+
+## Search: SQLite FTS5 with blended ranking
+
+Search runs entirely in SQLite. Structured filters (country, city radius, seniority, language, tech include and exclude, role, salary) narrow the candidate set in SQL. Free text then goes through two FTS5 indexes: a `trigram` index that catches German compound words such as "Postbote", and a `unicode61` index that matches whole words and keeps "Git" from matching "digital". Word-bounded hits rank above substring hits. A composite scorer orders the results; calibrating its weights against labelled queries raised NDCG@10 from 0.690 to 0.848, and it held at 0.827 on queries kept out of tuning. `docs/search-architecture.md` covers the design.
+
+## The front end
+
+The app is Laravel 13 with Inertia and Vue 3, tested with Pest. It renders results as cards, collapses near-duplicate postings into one card that says what varies across them, and keeps all filter state in the URL so any search can be bookmarked or shared. A detail page sanitizes the scraped description HTML before showing it.
+
+## How it was built
+
+I built this alone, working with AI coding agents (Claude Code and OpenAI Codex). The agents wrote much of the code. The design, the verification of each result and the written record were my part: every decision and finding is written down with the evidence behind it, and the work was tracked as issues and pull requests in the private repository, whose numbers appear throughout the docs. `docs/design-principles.md` explains the reasoning and `docs/findings.md` holds what was learned.
 
 The repository has four parts:
 
-- `research/` holds stdlib-only Python scripts that crawl the board's search API and per-job pages, plus the exploratory analysis behind each design decision.
+- `research/` holds stdlib-only Python scripts that crawl the board and the exploratory analysis behind each design decision.
 - `pipeline/` holds the derived-signal pipeline, in Python with its own virtualenv.
-- `web/` is the app: Laravel 13, Inertia, Vue 3 and Tailwind, tested with Pest.
-- `docs/` holds the design principles, findings and investigation reports. Start with `docs/design-principles.md` and `docs/findings.md`.
-
-### The pipeline: heuristics first, local models for the rest
-
-Each signal uses deterministic heuristics for the clear cases and a local open-weight model, run through Ollama, for the ambiguous remainder. Language requirements come from `langdetect` plus a multilingual keyword pass covering 21 languages. Years of experience come from a regex extractor with per-language vocabulary in 11 languages. The tech stack comes from a curated vocabulary with proximity guards against common-word false positives. Roles come from title keywords first, with a local model for titles the keywords miss. Duplicates are found with content hashing plus MinHash. Sponsorship, relocation and residency requirements come from a keyword layer with a local Gemma 4 12B fallback.
-
-Every signal was calibrated against hand-labelled samples and then measured on a separate held-out set, so the reported precision and recall are honest numbers rather than tuning artifacts. The reports are under `docs/investigation/`.
-
-### Search: SQLite FTS5 with blended ranking
-
-Search runs entirely in SQLite. Structured filters (country, city radius, seniority, language, tech include and exclude, role, salary) narrow the candidate set in SQL. Free text then goes through two FTS5 indexes: a `trigram` index that catches German compound words such as "Postbote", and a `unicode61` index that matches whole words and keeps "Git" from matching "digital". Word-bounded hits rank above substring hits. A composite scorer, with weights calibrated against labelled queries using NDCG@10, orders the results. `docs/search-architecture.md` covers the design.
-
-### The front end
-
-The Laravel and Vue front end renders the results as cards, collapses near-duplicate postings into one card that says what varies across them, and keeps all filter state in the URL. A detail page sanitizes the scraped description HTML before showing it.
+- `web/` is the app.
+- `docs/` holds the principles, findings and investigation reports.
 
 ## Running it locally
 
