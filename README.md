@@ -39,7 +39,7 @@ The app is Laravel 13 with Inertia and Vue 3, tested with Pest. It renders resul
 
 ## How it was built
 
-I built this alone, working with AI coding agents (Claude Code and OpenAI Codex). The agents wrote much of the code. The design, the verification of each result and the written record were my part: every decision and finding is written down with the evidence behind it, and the work was tracked as issues and pull requests in the private repository, whose numbers appear throughout the docs. `docs/design-principles.md` explains the reasoning and `docs/findings.md` holds what was learned.
+I built this alone, working with Claude Code as my AI coding agent. The agent wrote much of the code. The design, the verification of each result and the written record were my part: every decision and finding is written down with the evidence behind it, and the work was tracked as issues and pull requests in the private repository, whose numbers appear throughout the docs. `docs/design-principles.md` explains the reasoning and `docs/findings.md` holds what was learned.
 
 The repository has four parts:
 
