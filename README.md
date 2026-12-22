@@ -21,9 +21,9 @@ Most signals come from deterministic rules alone. Only sponsorship, relocation a
 
 ## Measuring a model before trusting it
 
-Every model-backed signal is scored against hand-labelled examples kept apart from the ones used for tuning. The separation matters: one prompt scored 43% on the examples it was tuned on and 26% on fresh ones, and only the second number described real use.
+The extractors are scored against labelled postings, some labelled by me and some by language models. Keeping test examples apart from the ones used for tuning matters: one prompt scored 43% on the examples it was tuned on and 26% on fresh ones, and only the second number described real use.
 
-- A local Gemma 4 12B replaced a cloud model for the sponsorship and relocation signals. On a 231-case held-out set it matched the cloud model's recall (100% on all three axes) and disagreed with the labels once, against the cloud model's five.
+- A local Gemma 4 12B replaced a cloud model for the sponsorship and relocation signals. On 231 test postings labelled by Claude and Codex, it matched the cloud model's recall (100% on all three axes) and disagreed with the labels once, against the cloud model's five. The keyword rules were written from the same postings and catch nearly all the positive cases, so this shows that the local model was a safe replacement and not that it finds them by itself.
 - A newer MLX build of the same model gave identical answers but ran 3.6 times slower on my machine, so I kept the existing build.
 - I treat a wrong answer as a bug with a cause, not a one-off. When the tech-stack extractor read cooks as users of the Chef tool and the verb "react" as React, I fixed each failure pattern at its source, which removed 366 false tags across nine terms.
 
@@ -74,7 +74,7 @@ Tests that need the real corpus skip themselves when it is absent.
 
 ## The data is not included
 
-This repository does not contain the scraped job listings, the SQLite database built from them, or the hand-labelled samples that quote job descriptions. Without the data, the app starts and shows its empty state. `bin/refresh.sh` rebuilds the database from a fresh crawl (see `docs/refresh.md`), but it fetches tens of thousands of pages from a third-party site and runs local models for many hours, so it is not something to run casually.
+This repository does not contain the scraped job listings, the SQLite database built from them, or the labelled samples that quote job descriptions. Without the data, the app starts and shows its empty state. `bin/refresh.sh` rebuilds the database from a fresh crawl (see `docs/refresh.md`), but it fetches tens of thousands of pages from a third-party site and runs local models for many hours, so it is not something to run casually.
 
 Some documents still link to the removed data files and labelled samples, so a few of those links lead nowhere.
 
