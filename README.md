@@ -15,9 +15,9 @@ The board publishes no API documentation. I found its search endpoint by watchin
 
 The crawlers in `research/` retry with backoff and resume where they stopped. The full crawl fetched about 22,500 job pages across several sessions with no lost records. Sections 2 and 2.5 of `docs/findings.md` record the API's behaviour in full.
 
-## The pipeline: heuristics first, local models for the rest
+## The pipeline: heuristics first, a language model where they fall short
 
-Each signal uses deterministic heuristics for the clear cases and a local open-weight model, run through Ollama, for the ambiguous remainder. Language requirements come from `langdetect` plus a keyword pass covering 21 languages. Years of experience come from a regex extractor with vocabulary for 11 languages. The tech stack comes from a curated vocabulary with guards against common-word false positives. Roles come from title keywords first, with a local model for the titles the keywords miss. Duplicates are found with content hashing plus MinHash. Sponsorship, relocation and residency requirements come from a keyword layer with a local Gemma 4 12B fallback.
+Most signals come from deterministic rules alone. Only sponsorship, relocation and residency requirements also use an open-weight language model, for the cases the keywords leave open. Language requirements come from `langdetect` plus a keyword pass covering 21 languages. Years of experience come from a regex extractor with vocabulary for 11 languages. The tech stack comes from a curated vocabulary with guards against common-word false positives. Roles come from title keywords. I tested local models on the titles the keywords miss, and the best one got the exact role right 48% of the time, so those titles stay unlabelled. Duplicates are found with content hashing plus MinHash. Sponsorship, relocation and residency requirements come from a keyword layer with a local Gemma 4 12B fallback.
 
 ## Measuring a model before trusting it
 
